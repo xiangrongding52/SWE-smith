@@ -1,0 +1,28 @@
+name: lm_hook_agentscope_on_post_step
+strategy: llm_hook_on_post_step
+metadata: {hook_category: on_post_step, hook_semantics: post_step_state_update, harness: agentscope}
+candidate_selection:
+  include:
+    - files: [src/agentscope/agent/_agent.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: [_reply_impl, _close_unfinished_tool_calls, _update_tool_call_state, _save_to_context, _next_action, _convert_chat_response_to_event, _convert_tool_chunk_to_event]
+parameters: {hook: on_post_step}
+system: |-
+  Generate exactly one realistic logical bug in AgentScope post-step state, event conversion, context persistence, or next-action selection. Rewrite only the supplied entity. Introduce a subtle defect in control flow, state, context, tool handling, or result propagation. Keep valid Python and the public signature. Do not add bug-revealing comments, disable tests, invent APIs, or reformat unrelated lines.
+  Return exactly:
+  Explanation:
+  <brief description>
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+  OUTPUT:

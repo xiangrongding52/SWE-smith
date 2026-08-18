@@ -1,0 +1,32 @@
+name: lm_hook_microsoft_agent_framework_on_post_step
+strategy: llm_hook_on_post_step
+metadata: {hook_category: on_post_step, hook_semantics: post_step_state_update, harness: microsoft-agent-framework}
+candidate_selection:
+  include:
+    - files: [python/packages/core/agent_framework/_harness/_loop.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: [_process_non_streaming, _process_streaming, _record_progress, _evaluate_stop, _should_continue, _aggregate_response, _restore_session]
+    - files: [python/packages/core/agent_framework/_harness/_tool_approval.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: [_process_outbound_messages, _inject_collected_responses, _remove_approval_requests]
+parameters: {hook: on_post_step}
+system: |-
+  Generate exactly one realistic logical bug in Microsoft Agent Framework post-step state, loop progress, streaming, or result processing. Rewrite only the supplied entity. Introduce a subtle defect in control flow, state, context, tool handling, or result propagation. Keep valid Python and the public signature. Do not add bug-revealing comments, disable tests, invent APIs, or reformat unrelated lines.
+  Return exactly:
+  Explanation:
+  <brief description>
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+  OUTPUT:

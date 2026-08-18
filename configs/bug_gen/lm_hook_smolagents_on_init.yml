@@ -1,0 +1,27 @@
+name: lm_hook_smolagents_on_init
+strategy: llm_hook_on_init
+metadata: {hook_category: on_init, hook_semantics: episode_initialization, harness: smolagents}
+candidate_selection:
+  include:
+    - files: [src/smolagents/agents.py]
+      min_source_lines: 3
+      entities: [__init__, _setup_managed_agents, _setup_tools, _setup_step_callbacks, initialize_system_prompt, create_python_executor]
+parameters: {hook: on_init}
+system: |-
+  Generate exactly one realistic logical bug in smolagents episode initialization. Rewrite only the supplied entity. Introduce a subtle defect in agent state, tools, callbacks, system prompt, or executor setup. Keep valid Python and the public signature. Do not add bug-revealing comments, disable tests, invent APIs, or reformat unrelated lines.
+  Return exactly:
+  Explanation:
+  <brief description>
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+  OUTPUT:

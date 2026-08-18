@@ -1,0 +1,32 @@
+name: lm_hook_agno_on_post_step
+strategy: llm_hook_on_post_step
+metadata: {hook_category: on_post_step, hook_semantics: result_and_state_propagation, harness: agno}
+candidate_selection:
+  include:
+    - files: [libs/agno/agno/agent/agent.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: [scrub_run_output_for_storage, get_last_run_output, get_session_state, update_session_state]
+    - files: [libs/agno/agno/workflow/workflow.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: [_transform_step_output_to_event, _aggregate_workflow_metrics, _accumulate_partial_step_data, _handle_event]
+parameters: {hook: on_post_step}
+system: |-
+  Generate exactly one realistic logical bug in Agno result propagation, state persistence, metrics, or post-step event handling. Rewrite only the supplied entity. Keep valid Python and the public signature; do not add comments or unrelated formatting.
+  Return exactly:
+  Explanation:
+  <brief description>
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+  OUTPUT:

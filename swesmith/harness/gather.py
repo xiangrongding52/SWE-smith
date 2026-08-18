@@ -95,6 +95,29 @@ def skip_print(reason: str, pbar: tqdm, stats: dict, verbose: bool):
     return stats
 
 
+def get_fail_to_pass(results: dict) -> list[str]:
+    """Read broken tests from current or legacy validation reports.
+
+    Current validation reports compare buggy output to the clean reference and
+    store recovered tests under ``FAIL_TO_PASS``. Older reports used the
+    opposite comparison direction and stored the same task signal under
+    ``PASS_TO_FAIL``.
+    """
+    return results.get(FAIL_TO_PASS, []) or results.get(PASS_TO_FAIL, [])
+
+
+def has_valid_report(validation_logs_path: Path, instance_id: str) -> bool:
+    """Return whether an existing task still has a usable validation report."""
+    report_path = validation_logs_path / instance_id / LOG_REPORT
+    if not report_path.exists():
+        return False
+    with open(report_path) as f:
+        results = json.load(f)
+    if KEY_TIMED_OUT in results or PASS_TO_PASS not in results:
+        return False
+    return bool(get_fail_to_pass(results)) and bool(results[PASS_TO_PASS])
+
+
 def check_if_branch_exists(
     repo_name: str,
     subfolder: str,
@@ -179,7 +202,8 @@ def _main(
             task_instances = [
                 x
                 for x in json.load(f)
-                if x[KEY_INSTANCE_ID] in subfolders  # Omits removed bugs
+                if x[KEY_INSTANCE_ID] in subfolders
+                and has_valid_report(validation_logs_path, x[KEY_INSTANCE_ID])
             ]
         completed_ids = [x[KEY_INSTANCE_ID] for x in task_instances]
         print(f"Found {len(task_instances)} existing task instances")
@@ -325,12 +349,17 @@ def process_instance(
 
     with open(path_results) as f:
         results = json.load(f)
-    if PASS_TO_FAIL not in results or PASS_TO_PASS not in results:
+    if (
+        FAIL_TO_PASS not in results
+        and PASS_TO_FAIL not in results
+        or PASS_TO_PASS not in results
+    ):
         if verbose:
             print(f"[SKIP] {subfolder}: No validatable bugs")
         return [], set(), {"new_tasks": 0, "skipped": 1}
 
-    n_f2p = len(results[PASS_TO_FAIL])
+    fail_to_pass = get_fail_to_pass(results)
+    n_f2p = len(fail_to_pass)
     n_p2p = len(results[PASS_TO_PASS])
     pr_exception = ".pr_" in subfolder and n_p2p == 0 and n_f2p > 0
     if not pr_exception and (KEY_TIMED_OUT in results or n_f2p == 0 or n_p2p == 0):
@@ -343,9 +372,7 @@ def process_instance(
     task_instance = {
         KEY_INSTANCE_ID: subfolder,
         KEY_PATCH: patch_content,
-        FAIL_TO_PASS: results[
-            PASS_TO_FAIL
-        ],  # Flip PASS_TO_FAIL to FAIL_TO_PASS following SWE-bench naming convention
+        FAIL_TO_PASS: fail_to_pass,
         PASS_TO_PASS: results[PASS_TO_PASS],
     }
     rp = registry.get_from_inst(task_instance)
@@ -425,6 +452,20 @@ def process_instance(
                     cwd=repo_path,
                     check=True,
                     shell=True,
+                    stdout=subprocess.DEVNULL if not debug_subprocess else None,
+                    stderr=subprocess.DEVNULL if not debug_subprocess else None,
+                )
+                subprocess.run(
+                    [
+                        "git",
+                        "remote",
+                        "set-url",
+                        "--push",
+                        "origin",
+                        rp._mirror_ssh_url,
+                    ],
+                    cwd=repo_path,
+                    check=True,
                     stdout=subprocess.DEVNULL if not debug_subprocess else None,
                     stderr=subprocess.DEVNULL if not debug_subprocess else None,
                 )

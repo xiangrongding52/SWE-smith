@@ -1,0 +1,34 @@
+name: lm_hook_ag2_on_post_step
+strategy: llm_hook_on_post_step
+metadata: {hook_category: on_post_step, hook_semantics: post_step_state_update, harness: ag2}
+candidate_selection:
+  include:
+    - files: [ag2/agent.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: [_ask, resume, result, content, _execute_turn, _drain_pending, _observer_lifecycle]
+    - files: [ag2/middleware/builtin/history_limiter.py]
+      min_source_lines: 3
+      max_source_lines: 300
+    - files: [ag2/middleware/builtin/token_limiter.py]
+      min_source_lines: 3
+      max_source_lines: 300
+parameters: {hook: on_post_step}
+system: |-
+  Generate exactly one realistic logical bug in AG2 post-turn history, state updates, observer lifecycle, result validation, or continuation. Rewrite only the supplied entity. Introduce a subtle defect in control flow, state, context, tool handling, or result propagation. Keep valid Python and the public signature. Do not add bug-revealing comments, disable tests, invent APIs, or reformat unrelated lines.
+  Return exactly:
+  Explanation:
+  <brief description>
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+  OUTPUT:

@@ -185,12 +185,12 @@ class IssueGen:
                 **settings.get("portkey_kwargs", {}),
             )
 
-        data_smith = [x for x in load_dataset(HF_DATASET, split="train")]
-        self.dataset = (
-            data_smith
-            if dataset_path == HF_DATASET
-            else json.loads(Path(dataset_path).read_text())
-        )
+        data_smith = []
+        if dataset_path == HF_DATASET:
+            data_smith = [x for x in load_dataset(HF_DATASET, split="train")]
+            self.dataset = data_smith
+        else:
+            self.dataset = json.loads(Path(dataset_path).read_text())
         logger.info(f"Loaded {len(self.dataset)} instances from {dataset_path}")
 
         # Filter out instances that already have problem statements in HF dataset
@@ -225,7 +225,11 @@ class IssueGen:
             raise ValueError(
                 "Must be called with the result of swesmith.harness.gather, not the _all_patches.json file"
             )
-        self.swebv = load_dataset("princeton-nlp/SWE-bench_Verified", split="test")
+        self.swebv = (
+            load_dataset("princeton-nlp/SWE-bench_Verified", split="test")
+            if self.config.get("demonstration")
+            else []
+        )
 
     def _should_do_instance(
         self, instance: dict, instance_ids: list | None, redo_existing: bool, model: str

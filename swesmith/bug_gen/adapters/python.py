@@ -11,7 +11,7 @@ class PythonEntity(CodeEntity):
         node = self.node
 
         # Core entity types
-        if isinstance(node, ast.FunctionDef):
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
             self._tags.add(CodeProperty.IS_FUNCTION)
         elif isinstance(node, ast.ClassDef):
             self._tags.add(CodeProperty.IS_CLASS)
@@ -44,7 +44,8 @@ class PythonEntity(CodeEntity):
         if any(isinstance(n, (ast.BinOp, ast.UnaryOp)) for n in ast.walk(node)):
             self._tags.add(CodeProperty.HAS_ARITHMETIC)
         if any(
-            isinstance(n, ast.FunctionDef) and n.decorator_list for n in ast.walk(node)
+            isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)) and n.decorator_list
+            for n in ast.walk(node)
         ):
             self._tags.add(CodeProperty.HAS_DECORATOR)
         if any(isinstance(n, (ast.Try, ast.With)) for n in ast.walk(node)):
@@ -106,10 +107,11 @@ class PythonEntity(CodeEntity):
     def signature(self):
         if isinstance(self.node, ast.ClassDef):
             return f"class {self.node.name}:"
-        elif isinstance(self.node, ast.FunctionDef):
+        elif isinstance(self.node, (ast.FunctionDef, ast.AsyncFunctionDef)):
             args = [ast.unparse(arg) for arg in self.node.args.args]
             args_str = ", ".join(args)
-            return f"def {self.node.name}({args_str})"
+            prefix = "async def" if isinstance(self.node, ast.AsyncFunctionDef) else "def"
+            return f"{prefix} {self.node.name}({args_str})"
 
     @property
     def stub(self):
@@ -117,32 +119,40 @@ class PythonEntity(CodeEntity):
         tree = ast.parse(src_code)
 
         class FunctionBodyStripper(ast.NodeTransformer):
-            def visit_FunctionDef(self, node):
-                # Keep the original arguments and decorator list
-                new_node = ast.FunctionDef(
-                    name=node.name,
-                    args=node.args,
-                    body=[],  # Empty body initially
-                    decorator_list=node.decorator_list,
-                    returns=node.returns,
-                    type_params=getattr(node, "type_params", None),  # For Python 3.12+
-                )
-
-                # Add docstring if it exists
+            @staticmethod
+            def _body(node):
+                body = []
                 if (
                     node.body
                     and isinstance(node.body[0], ast.Expr)
                     and isinstance(node.body[0].value, ast.Constant)
                 ):
-                    new_node.body.append(node.body[0])
+                    body.append(node.body[0])
+                body.extend([ast.Expr(ast.Constant(TODO_REWRITE)), ast.Pass()])
+                return body
 
-                # Add a comment indicating to implement this function
-                new_node.body.append(ast.Expr(ast.Constant(TODO_REWRITE)))
-
-                # Add a 'pass' statement after the docstring
-                new_node.body.append(ast.Pass())
-
+            def visit_FunctionDef(self, node):
+                # Keep the original arguments and decorator list
+                new_node = ast.FunctionDef(
+                    name=node.name,
+                    args=node.args,
+                    body=self._body(node),
+                    decorator_list=node.decorator_list,
+                    returns=node.returns,
+                    type_params=getattr(node, "type_params", None),  # For Python 3.12+
+                )
                 return new_node
+
+            def visit_AsyncFunctionDef(self, node):
+                return ast.AsyncFunctionDef(
+                    name=node.name,
+                    args=node.args,
+                    body=self._body(node),
+                    decorator_list=node.decorator_list,
+                    returns=node.returns,
+                    type_comment=node.type_comment,
+                    type_params=getattr(node, "type_params", None),
+                )
 
         stripped_tree = FunctionBodyStripper().visit(tree)
         ast.fix_missing_locations(stripped_tree)
@@ -161,7 +171,7 @@ def get_entities_from_file_py(
         return
 
     for node in ast.walk(tree):
-        if not any([isinstance(node, x) for x in (ast.ClassDef, ast.FunctionDef)]):
+        if not isinstance(node, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
             continue
         entities.append(_build_entity(node, file_content, file_path))
         if max_entities != -1 and len(entities) >= max_entities:

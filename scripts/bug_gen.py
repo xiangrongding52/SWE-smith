@@ -310,8 +310,9 @@ generator_image = (
     .env({"PYTHONPATH": "/root"})
     .add_local_dir("swesmith", remote_path="/root/swesmith")
     .add_local_dir("configs", remote_path="/root/configs")
-    .add_local_file(".env", remote_path="/root/.env")
 )
+if Path(".env").is_file():
+    generator_image = generator_image.add_local_file(".env", remote_path="/root/.env")
 
 # Global cache for validator images - populated by prebuild_validator_images()
 _validator_image_cache: dict[str, modal.Image] = {}

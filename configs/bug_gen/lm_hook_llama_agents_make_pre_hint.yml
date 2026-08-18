@@ -1,0 +1,32 @@
+name: lm_hook_llama_agents_make_pre_hint
+strategy: llm_hook_make_pre_hint
+metadata: {hook_category: make_pre_hint, hook_semantics: context_and_prompt_preparation, harness: llama-agents}
+candidate_selection:
+  include:
+    - files: [packages/llama-index-workflows/src/workflows/workflow.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: [_get_start_event_instance, _get_steps, validate, _validate]
+    - files: [packages/llama-index-workflows/src/workflows/context/context.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: [__init__, get, set, collect_events]
+parameters: {hook: make_pre_hint}
+system: |-
+  Generate exactly one realistic logical bug in LlamaIndex workflow context, event preparation, or validation. Rewrite only the supplied entity. Keep valid Python and the public signature; do not add comments or unrelated formatting.
+  Return exactly:
+  Explanation:
+  <brief description>
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+  OUTPUT:

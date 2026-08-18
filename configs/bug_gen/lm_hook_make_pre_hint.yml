@@ -1,0 +1,48 @@
+name: lm_hook_make_pre_hint
+strategy: llm_hook_make_pre_hint
+metadata:
+  hook_category: make_pre_hint
+  hook_semantics: pre_decision_context
+candidate_selection:
+  include:
+    - files: [sweagent/agent/agents.py]
+      entities:
+        - messages
+        - _get_format_dict
+        - _add_templated_messages_to_history
+        - get_model_requery_history
+parameters:
+  hook: make_pre_hint
+system: |-
+  You are generating one realistic logical bug in the pre-decision context
+  phase of the SWE-agent runtime harness. This phase constructs the messages,
+  state-conditioned guidance, and interface constraints shown to the model
+  immediately before a decision.
+
+  Rewrite only the supplied entity. Introduce exactly one subtle pre-decision
+  context defect, such as dropping a required hint, using stale state, choosing
+  the wrong template condition, duplicating guidance, or ordering context so a
+  constraint is ineffective. The code must remain valid Python and keep the
+  public signature. Do not add comments that reveal the bug, disable tests, or
+  modify model/action execution itself.
+
+  Return exactly:
+
+  Explanation:
+  <brief description>
+
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+
+  OUTPUT:

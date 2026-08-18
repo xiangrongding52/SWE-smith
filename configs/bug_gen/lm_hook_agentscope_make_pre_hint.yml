@@ -1,0 +1,28 @@
+name: lm_hook_agentscope_make_pre_hint
+strategy: llm_hook_make_pre_hint
+metadata: {hook_category: make_pre_hint, hook_semantics: pre_model_context, harness: agentscope}
+candidate_selection:
+  include:
+    - files: [src/agentscope/agent/_agent.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: [_handle_incoming_messages, _split_context_for_compression, _get_system_prompt, _prepare_model_input]
+parameters: {hook: make_pre_hint}
+system: |-
+  Generate exactly one realistic logical bug in AgentScope prompt, message, or model-context preparation. Rewrite only the supplied entity. Introduce a subtle defect in control flow, state, context, tool handling, or result propagation. Keep valid Python and the public signature. Do not add bug-revealing comments, disable tests, invent APIs, or reformat unrelated lines.
+  Return exactly:
+  Explanation:
+  <brief description>
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+  OUTPUT:

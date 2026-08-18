@@ -1,0 +1,27 @@
+name: lm_hook_pydantic_ai_make_pre_hint
+strategy: llm_hook_make_pre_hint
+metadata: {hook_category: make_pre_hint, hook_semantics: pre_action_context, harness: pydantic-ai}
+candidate_selection:
+  include:
+    - files: [pydantic_ai_slim/pydantic_ai/_agent_graph.py]
+      min_source_lines: 3
+      entities: [_get_instructions, _prepare_request_parameters, _prepare_request, _clean_message_history, _repair_tool_call_references]
+parameters: {hook: make_pre_hint}
+system: |-
+  Generate exactly one realistic logical bug in Pydantic AI request-context construction. Rewrite only the supplied entity. Subtly break instructions, message history, tool references, or request parameters. Keep valid Python and the public signature. Do not add bug-revealing comments, disable tests, invent APIs, or reformat unrelated lines.
+  Return exactly:
+  Explanation:
+  <brief description>
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+  OUTPUT:

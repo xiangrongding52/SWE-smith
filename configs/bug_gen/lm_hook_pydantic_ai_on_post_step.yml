@@ -1,0 +1,36 @@
+name: lm_hook_pydantic_ai_on_post_step
+strategy: llm_hook_on_post_step
+metadata: {hook_category: on_post_step, hook_semantics: post_step_accounting, harness: pydantic-ai}
+candidate_selection:
+  include:
+    - files: [pydantic_ai_slim/pydantic_ai/_agent_graph.py]
+      min_source_lines: 3
+      entities: [_finish_handling]
+    - files: [pydantic_ai_slim/pydantic_ai/_tool_execution.py]
+      min_source_lines: 3
+      entities: [build_tool_return_part, _call_tool]
+    - files: [pydantic_ai_slim/pydantic_ai/tool_manager.py]
+      min_source_lines: 3
+      entities: [_run_execute_hooks, execute_tool_call]
+    - files: [pydantic_ai_slim/pydantic_ai/run.py]
+      min_source_lines: 3
+      entities: [next, _run_node_with_hooks]
+parameters: {hook: on_post_step}
+system: |-
+  Generate exactly one realistic logical bug in Pydantic AI post-step processing. Rewrite only the supplied entity. Subtly break tool-return construction, execution hooks, graph advancement, usage accounting, or final-result handling. Keep valid Python and the public signature. Do not add bug-revealing comments, disable tests, invent APIs, or reformat unrelated lines.
+  Return exactly:
+  Explanation:
+  <brief description>
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+  OUTPUT:

@@ -1,0 +1,36 @@
+name: lm_hook_google_adk_make_pre_hint
+strategy: llm_hook_make_pre_hint
+metadata: {hook_category: make_pre_hint, hook_semantics: context_and_prompt_preparation, harness: google-adk}
+candidate_selection:
+  include:
+    - files: [src/google/adk/flows/llm_flows/instructions.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: ["run_async","_build_basic_request","_get_contents","_get_current_turn_contents","_present_other_agent_message","_add_model_input_context_to_user_content"]
+    - files: [src/google/adk/flows/llm_flows/contents.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: ["run_async","_build_basic_request","_get_contents","_get_current_turn_contents","_present_other_agent_message","_add_model_input_context_to_user_content"]
+    - files: [src/google/adk/flows/llm_flows/basic.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: ["run_async","_build_basic_request","_get_contents","_get_current_turn_contents","_present_other_agent_message","_add_model_input_context_to_user_content"]
+parameters: {hook: make_pre_hint}
+system: |-
+  Generate exactly one realistic logical bug in google-adk model context, instructions, or prompt preparation. Rewrite only the supplied entity. Introduce a subtle defect in runtime control flow, state, context, tool handling, or result propagation. Keep valid Python and the public signature. Do not add bug-revealing comments, disable tests, invent APIs, or reformat unrelated lines.
+  Return exactly:
+  Explanation:
+  <brief description>
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+  OUTPUT:

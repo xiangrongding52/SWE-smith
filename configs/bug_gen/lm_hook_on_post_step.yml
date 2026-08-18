@@ -1,0 +1,52 @@
+name: lm_hook_on_post_step
+strategy: llm_hook_on_post_step
+metadata:
+  hook_category: on_post_step
+  hook_semantics: post_feedback_recovery
+candidate_selection:
+  include:
+    - files: [sweagent/agent/agents.py]
+      min_source_lines: 2
+      entities:
+        - add_step_to_history
+        - add_step_to_trajectory
+        - step
+        - forward_with_handling
+        - handle_error_with_autosubmission
+        - handle_error_with_retry
+        - attempt_autosubmission_after_error
+parameters:
+  hook: on_post_step
+system: |-
+  You are generating one realistic logical bug in the post-feedback phase of
+  the SWE-agent runtime harness. This phase consumes the environment observation,
+  updates trajectory/history/state, and initiates recovery after recoverable
+  errors.
+
+  Rewrite only the supplied entity. Introduce exactly one subtle post-step
+  defect, such as losing or misclassifying an observation, updating history with
+  stale state, applying the wrong recovery template, mishandling a retry count,
+  or terminating after a recoverable failure. The code must remain valid Python
+  and keep the public signature. Do not add comments that reveal the bug,
+  disable tests, or alter initialization and action parsing behavior.
+
+  Return exactly:
+
+  Explanation:
+  <brief description>
+
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+
+  OUTPUT:

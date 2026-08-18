@@ -1,0 +1,27 @@
+name: lm_hook_qwen_agent_make_pre_hint
+strategy: llm_hook_make_pre_hint
+metadata: {hook_category: make_pre_hint, hook_semantics: pre_action_context, harness: qwen-agent}
+candidate_selection:
+  include:
+    - files: [qwen_agent/tools/search_tools/base_search.py]
+      min_source_lines: 3
+      entities: [format_docs]
+parameters: {hook: make_pre_hint}
+system: |-
+  Generate exactly one realistic logical bug in Qwen-Agent pre-action context construction. Rewrite only the supplied entity. Subtly break message ordering, context truncation, ReAct instructions, knowledge injection, or function descriptions. Keep valid Python and the public signature. Do not add bug-revealing comments, disable tests, invent APIs, or reformat unrelated lines.
+  Return exactly:
+  Explanation:
+  <brief description>
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+  OUTPUT:

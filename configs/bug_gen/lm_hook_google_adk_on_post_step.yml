@@ -1,0 +1,36 @@
+name: lm_hook_google_adk_on_post_step
+strategy: llm_hook_on_post_step
+metadata: {hook_category: on_post_step, hook_semantics: post_step_state_update, harness: google-adk}
+candidate_selection:
+  include:
+    - files: [src/google/adk/flows/llm_flows/functions.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: ["__build_response_event","_build_function_response_content","merge_parallel_function_response_events","_finalize_model_response_event","_merge_function_response_events","populate_client_function_call_id"]
+    - files: [src/google/adk/flows/llm_flows/base_llm_flow.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: ["__build_response_event","_build_function_response_content","merge_parallel_function_response_events","_finalize_model_response_event","_merge_function_response_events","populate_client_function_call_id"]
+    - files: [src/google/adk/flows/llm_flows/contents.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: ["__build_response_event","_build_function_response_content","merge_parallel_function_response_events","_finalize_model_response_event","_merge_function_response_events","populate_client_function_call_id"]
+parameters: {hook: on_post_step}
+system: |-
+  Generate exactly one realistic logical bug in google-adk action results, state commits, streaming, or next-step processing. Rewrite only the supplied entity. Introduce a subtle defect in runtime control flow, state, context, tool handling, or result propagation. Keep valid Python and the public signature. Do not add bug-revealing comments, disable tests, invent APIs, or reformat unrelated lines.
+  Return exactly:
+  Explanation:
+  <brief description>
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+  OUTPUT:

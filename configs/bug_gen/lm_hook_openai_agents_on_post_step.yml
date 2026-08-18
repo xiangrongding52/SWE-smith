@@ -1,0 +1,40 @@
+name: lm_hook_openai_agents_on_post_step
+strategy: llm_hook_on_post_step
+metadata: {hook_category: on_post_step, hook_semantics: post_step_state_update, harness: openai-agents-python}
+candidate_selection:
+  include:
+    - files: [src/agents/run_internal/agent_runner_helpers.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: ["resolve_processed_response","append_model_response_if_new","generated_items","stream_step_result_to_queue","session_items_for_turn","deduplicate_input_items","deduplicate_input_items_preferring_latest"]
+    - files: [src/agents/run_internal/run_steps.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: ["resolve_processed_response","append_model_response_if_new","generated_items","stream_step_result_to_queue","session_items_for_turn","deduplicate_input_items","deduplicate_input_items_preferring_latest"]
+    - files: [src/agents/run_internal/streaming.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: ["resolve_processed_response","append_model_response_if_new","generated_items","stream_step_result_to_queue","session_items_for_turn","deduplicate_input_items","deduplicate_input_items_preferring_latest"]
+    - files: [src/agents/run_internal/items.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: ["resolve_processed_response","append_model_response_if_new","generated_items","stream_step_result_to_queue","session_items_for_turn","deduplicate_input_items","deduplicate_input_items_preferring_latest"]
+parameters: {hook: on_post_step}
+system: |-
+  Generate exactly one realistic logical bug in openai-agents-python action results, state commits, streaming, or next-step processing. Rewrite only the supplied entity. Introduce a subtle defect in runtime control flow, state, context, tool handling, or result propagation. Keep valid Python and the public signature. Do not add bug-revealing comments, disable tests, invent APIs, or reformat unrelated lines.
+  Return exactly:
+  Explanation:
+  <brief description>
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+  OUTPUT:

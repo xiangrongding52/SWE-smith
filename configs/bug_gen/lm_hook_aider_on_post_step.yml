@@ -1,0 +1,47 @@
+name: lm_hook_aider_on_post_step
+strategy: llm_hook_on_post_step
+metadata:
+  hook_category: on_post_step
+  hook_semantics: post_feedback_recovery
+  harness: aider
+candidate_selection:
+  include:
+    - files: [aider/coders/base_coder.py]
+      min_source_lines: 2
+      entities: [apply_updates, lint_edited, handle_shell_commands, run_one, reply_completed, summarize_start, summarize_end]
+    - files: [aider/linter.py]
+      min_source_lines: 2
+      entities: [lint, run_cmd, errors_to_lint_result]
+parameters:
+  hook: on_post_step
+system: |-
+  Generate exactly one realistic logical bug in Aider's post-step feedback
+  phase. This phase applies proposed edits, runs lint or shell feedback, updates
+  conversation state, and decides whether to summarize or recover.
+
+  Rewrite only the supplied entity. Introduce a subtle defect such as reporting
+  the wrong applied files, discarding lint feedback, associating output with the
+  wrong step, mishandling completion, or taking the wrong recovery path. Keep
+  valid Python and the public signature. Do not add bug-revealing comments,
+  disable tests, invent new APIs, or reformat unrelated lines.
+
+  Return exactly:
+
+  Explanation:
+  <brief description>
+
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+
+  OUTPUT:

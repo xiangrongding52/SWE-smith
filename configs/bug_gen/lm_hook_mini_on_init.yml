@@ -1,0 +1,51 @@
+name: lm_hook_mini_on_init
+strategy: llm_hook_on_init
+metadata:
+  hook_category: on_init
+  hook_semantics: episode_initialization
+  harness: mini-swe-agent
+candidate_selection:
+  include:
+    - files: [src/minisweagent/agents/default.py]
+      min_source_lines: 2
+      entities: [__init__, get_template_vars, _render_template, run]
+    - files: [src/minisweagent/agents/__init__.py]
+      min_source_lines: 2
+      entities: [get_agent_class, get_agent]
+    - files: [src/minisweagent/environments/__init__.py]
+      min_source_lines: 2
+      entities: [get_environment_class, get_environment]
+parameters:
+  hook: on_init
+system: |-
+  Generate exactly one realistic logical bug in mini-swe-agent's episode
+  initialization phase. This phase creates per-run state and renders the initial
+  system/task context before the first model decision.
+
+  Rewrite only the supplied entity. Introduce a subtle defect such as stale
+  state leaking between runs, a counter or timer initialized incorrectly,
+  template variables coming from the wrong source, initial messages being
+  ordered incorrectly, or the wrong agent/environment implementation being
+  selected. Keep valid Python and the public signature. Do not add bug-revealing
+  comments, disable tests, invent new APIs, or reformat unrelated lines.
+
+  Return exactly:
+
+  Explanation:
+  <brief description>
+
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+
+  OUTPUT:

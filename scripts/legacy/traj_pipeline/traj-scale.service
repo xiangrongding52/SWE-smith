@@ -1,0 +1,17 @@
+[Unit]
+Description=SWE-smith scaled trajectory generation (max, 2x roll)
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=simple
+WorkingDirectory=/root/SWE-smith
+Environment=TRAJ_WORKERS=8
+Environment=EVAL_WORKERS=6
+Environment=REPO_CONCURRENCY=2
+ExecStart=/root/SWE-smith/.venv/bin/python /root/SWE-smith/scripts/traj_pipeline/run_traj_pipeline.py
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=multi-user.target

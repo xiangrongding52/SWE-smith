@@ -412,7 +412,12 @@ class RepoProfile(ABC, metaclass=SingletonMeta):
             raise ValueError(
                 "Mirror clone repo must be created first (call .create_mirror)"
             )
-        dest = self.repo_name if not dest else dest
+        if not dest:
+            repos_dir = Path(
+                os.environ.get("SWESMITH_REPOS_DIR", "workspace/repos")
+            )
+            repos_dir.mkdir(parents=True, exist_ok=True)
+            dest = str(repos_dir / self.repo_name)
         if not os.path.exists(dest):
             self._configure_ssh_env()
             clone_cmd = f"git clone {self.mirror_url} {dest}"

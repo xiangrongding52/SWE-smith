@@ -1,0 +1,51 @@
+name: lm_hook_trae_on_post_step
+strategy: llm_hook_on_post_step
+metadata:
+  hook_category: on_post_step
+  hook_semantics: post_feedback_recovery
+  harness: trae-agent
+candidate_selection:
+  include:
+    - files: [trae_agent/agent/base_agent.py]
+      min_source_lines: 2
+      entities: [execute_task, _finalize_step, reflect_on_result, _update_llm_usage, _record_handler, _tool_call_handler]
+    - files: [trae_agent/agent/trae_agent.py]
+      min_source_lines: 2
+      entities: [execute_task, get_git_diff]
+    - files: [trae_agent/utils/trajectory_recorder.py]
+      min_source_lines: 2
+      entities: [record_agent_step, finalize_recording, _serialize_message, _serialize_tool_result]
+parameters:
+  hook: on_post_step
+system: |-
+  Generate exactly one realistic logical bug in Trae Agent's post-step feedback
+  phase. This phase records tool outputs, updates execution state and token
+  usage, emits reflection or recovery context, and finalizes trajectories.
+
+  Rewrite only the supplied entity. Introduce a subtle defect such as losing a
+  tool observation, associating feedback with the wrong step, miscounting model
+  usage, recording the wrong state, mishandling completion, or taking the wrong
+  recovery path. Keep valid Python and the public signature. Do not add
+  bug-revealing comments, disable tests, invent new APIs, or reformat unrelated
+  lines.
+
+  Return exactly:
+
+  Explanation:
+  <brief description>
+
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+
+  OUTPUT:

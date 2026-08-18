@@ -1,0 +1,36 @@
+name: lm_hook_openai_agents_on_init
+strategy: llm_hook_on_init
+metadata: {hook_category: on_init, hook_semantics: episode_initialization, harness: openai-agents-python}
+candidate_selection:
+  include:
+    - files: [src/agents/agent.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: ["__post_init__","ensure_context_wrapper","resolve_resumed_context","get_model","get_model_settings","validate_run_hooks"]
+    - files: [src/agents/run_internal/agent_runner_helpers.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: ["__post_init__","ensure_context_wrapper","resolve_resumed_context","get_model","get_model_settings","validate_run_hooks"]
+    - files: [src/agents/run_internal/turn_preparation.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: ["__post_init__","ensure_context_wrapper","resolve_resumed_context","get_model","get_model_settings","validate_run_hooks"]
+parameters: {hook: on_init}
+system: |-
+  Generate exactly one realistic logical bug in openai-agents-python initialization and run-state setup. Rewrite only the supplied entity. Introduce a subtle defect in runtime control flow, state, context, tool handling, or result propagation. Keep valid Python and the public signature. Do not add bug-revealing comments, disable tests, invent APIs, or reformat unrelated lines.
+  Return exactly:
+  Explanation:
+  <brief description>
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+  OUTPUT:

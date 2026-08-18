@@ -1,0 +1,55 @@
+name: lm_hook_mini_on_before_action
+strategy: llm_hook_on_before_action
+metadata:
+  hook_category: on_before_action
+  hook_semantics: pre_action_guardrail
+  harness: mini-swe-agent
+candidate_selection:
+  include:
+    - files: [src/minisweagent/models/utils/actions_text.py]
+      min_source_lines: 2
+      entities: [parse_regex_actions]
+    - files: [src/minisweagent/models/utils/actions_toolcall.py]
+      min_source_lines: 2
+      entities: [parse_toolcall_actions]
+    - files: [src/minisweagent/models/utils/actions_toolcall_response.py]
+      min_source_lines: 2
+      entities: [_get, finish_reason_from_responses_api, parse_toolcall_actions_response]
+    - files: [src/minisweagent/agents/interactive.py]
+      min_source_lines: 2
+      entities: [_should_ask_confirmation, _ask_confirmation_or_interrupt]
+parameters:
+  hook: on_before_action
+system: |-
+  Generate exactly one realistic logical bug in mini-swe-agent's pre-action
+  guardrail phase. This phase parses text or tool-call output, canonicalizes
+  proposed shell actions, and decides whether interactive confirmation is
+  required before execution.
+
+  Rewrite only the supplied entity. Introduce a subtle defect such as parsing
+  the wrong command, losing a tool-call identifier, accepting malformed output,
+  rejecting a valid action, or bypassing confirmation for one observable case.
+  Never create an unconditional force-action shortcut. Keep valid Python and
+  the public signature. Do not add bug-revealing comments, disable tests, invent
+  new APIs, or reformat unrelated lines.
+
+  Return exactly:
+
+  Explanation:
+  <brief description>
+
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+
+  OUTPUT:

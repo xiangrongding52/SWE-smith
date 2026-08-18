@@ -5,7 +5,16 @@ from pathlib import Path
 
 # Mock docker import
 with patch("docker.from_env", return_value=MagicMock()):
-    from swesmith.profiles.python import PythonProfile, Addict75284f95, AutogradAc044f0d
+    from swesmith.profiles.python import (
+        PythonProfile,
+        Addict75284f95,
+        Aider5dc9490b,
+        AutogradAc044f0d,
+        MiniSWEAgentA83fcae8,
+        OpenHandsSoftwareAgentSDK23ee276f,
+        SWEAgent3ea751c0,
+        TraeAgentE839e559,
+    )
     from swesmith.profiles import registry
 
 
@@ -30,6 +39,7 @@ def test_python_profile_build_image():
 
     m = mock_open(read_data=mock_env_yml_content)
     with (
+        patch.object(profile, "_is_repo_private", return_value=False),
         patch("builtins.open", m),
         patch("swesmith.profiles.python.get_dockerfile_env", return_value="FROM test"),
         patch("pathlib.Path.mkdir"),
@@ -157,6 +167,88 @@ def test_python_profile_custom_python_version():
     profile = Pydicom7d361b3d()
     assert profile.python_version == "3.11"
     assert profile.python_version != PythonProfile().python_version
+
+
+def test_swe_agent_profile_uses_writable_mirror():
+    profile = SWEAgent3ea751c0()
+
+    assert profile.repo_name == "SWE-agent__SWE-agent.3ea751c0"
+    assert profile.mirror_name == "xiangrongding52/SWE-agent__SWE-agent.3ea751c0"
+    assert profile.python_version == "3.11"
+    assert profile.install_cmds == ["python -m pip install -e '.[dev]'"]
+    assert profile._env_yml == Path("configs/profiles/swe_agent_3ea751c0.yml")
+    assert "mkdir -p trajectories" in profile.test_cmd
+    assert "not slow" in profile.test_cmd
+    assert "--ignore tests/test_run_hooks.py" in profile.test_cmd
+    assert "tests/test_env_utils.py::test_get_associated_commit_urls" in profile.test_cmd
+    assert "tests/test_run_replay.py::test_replay" in profile.test_cmd
+    assert profile._mirror_exists()
+    assert registry.get(profile.repo_name) is profile
+
+
+def test_mini_swe_agent_profile_uses_writable_mirror():
+    profile = MiniSWEAgentA83fcae8()
+
+    assert profile.repo_name == "mini-swe-agent__mini-swe-agent.a83fcae8"
+    assert profile.mirror_name == "xiangrongding52/mini-swe-agent__mini-swe-agent.a83fcae8"
+    assert profile.mirror_url == (
+        "https://github.com/xiangrongding52/mini-swe-agent__mini-swe-agent.a83fcae8"
+    )
+    assert profile.python_version == "3.11"
+    assert profile.install_cmds[0] == "git checkout a83fcae82d2a08f0ee0c688f9d137b3566c097f8"
+    assert profile._env_yml == Path("configs/profiles/mini_swe_agent_a83fcae8.yml")
+    assert "not slow" in profile.test_cmd
+    assert "tests/test_fire.py" in profile.test_cmd
+    assert "tests/environments/extra/test_contree.py" in profile.test_cmd
+    assert "tests/environments/extra/test_swerex_modal.py" in profile.test_cmd
+    assert "test_local_environment_timeout_kills_child_process" in profile.test_cmd
+    assert registry.get(profile.repo_name) is profile
+
+
+def test_trae_agent_profile_uses_writable_mirror():
+    profile = TraeAgentE839e559()
+
+    assert profile.repo_name == "bytedance__trae-agent.e839e559"
+    assert profile.mirror_name == "xiangrongding52/bytedance__trae-agent.e839e559"
+    assert profile.python_version == "3.12"
+    assert profile.install_cmds[0] == "git checkout e839e559ac61bdd0e057c375dd1dee391fee797d"
+    assert "jsonpath-ng==1.7.0" in profile.install_cmds[-1]
+    assert profile._env_yml == Path("configs/profiles/trae_agent_e839e559.yml")
+    assert "not slow and not integration" in profile.test_cmd
+    assert "SKIP_OLLAMA_TEST=true" in profile.test_cmd
+    assert "test_command_error_handling" in profile.test_cmd
+    assert profile._mirror_exists()
+    assert registry.get(profile.repo_name) is profile
+
+
+def test_aider_profile_uses_writable_mirror():
+    profile = Aider5dc9490b()
+
+    assert profile.repo_name == "Aider-AI__aider.5dc9490b"
+    assert profile.mirror_name == "xiangrongding52/Aider-AI__aider.5dc9490b"
+    assert profile.python_version == "3.12"
+    assert profile.install_cmds[0] == "git checkout 5dc9490bb35f9729ef2c95d00a19ccd30c26339c"
+    assert profile._env_yml == Path("configs/profiles/aider_5dc9490b.yml")
+    assert "AIDER_ANALYTICS=false" in profile.test_cmd
+    assert "tests/basic/test_voice.py" in profile.test_cmd
+    assert profile._mirror_exists()
+    assert registry.get(profile.repo_name) is profile
+
+
+def test_openhands_sdk_profile_uses_writable_mirror():
+    profile = OpenHandsSoftwareAgentSDK23ee276f()
+
+    assert profile.repo_name == "OpenHands__software-agent-sdk.23ee276f"
+    assert profile.mirror_name == "xiangrongding52/OpenHands__software-agent-sdk.23ee276f"
+    assert profile.python_version == "3.13"
+    assert profile.install_cmds[0] == "git checkout 23ee276f1c68f08123349d103754380f627d20c8"
+    assert profile._env_yml == Path(
+        "configs/profiles/openhands_software_agent_sdk_23ee276f.yml"
+    )
+    assert "tests/sdk/hooks" in profile.test_cmd
+    assert "not stress" in profile.test_cmd
+    assert profile._mirror_exists()
+    assert registry.get(profile.repo_name) is profile
 
 
 def test_python_profile_min_testing_flag():

@@ -1,0 +1,36 @@
+name: lm_hook_langgraph_on_init
+strategy: llm_hook_on_init
+metadata: {hook_category: on_init, hook_semantics: episode_initialization, harness: langgraph}
+candidate_selection:
+  include:
+    - files: [libs/langgraph/langgraph/pregel/main.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: ["__init__","_defaults","validate","with_config"]
+    - files: [libs/langgraph/langgraph/pregel/_loop.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: ["__init__","_defaults","validate","with_config"]
+    - files: [libs/langgraph/langgraph/pregel/_runner.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: ["__init__","_defaults","validate","with_config"]
+parameters: {hook: on_init}
+system: |-
+  Generate exactly one realistic logical bug in langgraph initialization and run-state setup. Rewrite only the supplied entity. Introduce a subtle defect in runtime control flow, state, context, tool handling, or result propagation. Keep valid Python and the public signature. Do not add bug-revealing comments, disable tests, invent APIs, or reformat unrelated lines.
+  Return exactly:
+  Explanation:
+  <brief description>
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+  OUTPUT:

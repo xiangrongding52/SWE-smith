@@ -1,0 +1,51 @@
+name: lm_hook_openhands_on_before_action
+strategy: llm_hook_on_before_action
+metadata:
+  hook_category: on_before_action
+  hook_semantics: pre_action_guardrail
+  harness: openhands-software-agent-sdk
+candidate_selection:
+  include:
+    - files: [openhands-sdk/openhands/sdk/agent/agent.py]
+      min_source_lines: 2
+      entities: [_execute_actions, _aexecute_actions, _get_action_event, _requires_user_confirmation, _extract_security_risk]
+    - files: [openhands-sdk/openhands/sdk/conversation/impl/local_conversation.py]
+      min_source_lines: 2
+      entities: [execute_tool, set_confirmation_policy, reject_pending_actions]
+    - files: [openhands-sdk/openhands/sdk/hooks/manager.py]
+      min_source_lines: 2
+      entities: [run_pre_tool_use, get_blocking_reason]
+parameters:
+  hook: on_before_action
+system: |-
+  Generate exactly one realistic logical bug in OpenHands SDK's pre-action
+  phase. This phase validates and converts actions, evaluates security and user
+  confirmation, runs pre-tool hooks, and dispatches tools.
+
+  Rewrite only the supplied entity. Introduce a subtle defect such as routing
+  an action to the wrong tool, losing a call identifier, checking the wrong
+  confirmation policy, mishandling a blocked hook, or misclassifying security
+  risk. Never create an unconditional force-action shortcut. Keep valid Python
+  and the public signature. Do not add bug-revealing comments, disable tests,
+  invent new APIs, or reformat unrelated lines.
+
+  Return exactly:
+
+  Explanation:
+  <brief description>
+
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+
+  OUTPUT:

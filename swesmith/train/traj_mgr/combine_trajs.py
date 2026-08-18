@@ -23,7 +23,7 @@ def merge_and_shuffle_jsonl(
     max_per_inst: int = 3,
     output_file: Path | None = None,
     seed: int = 24,
-    sft_dir: Path = Path("trajectories_sft/"),
+    sft_dir: Path = Path("workspace/trajectories_sft/"),
 ):
     """
     Merge multiple JSONL files containing SWE-agent expert trajectories and shuffle the combined data.
@@ -159,7 +159,7 @@ if __name__ == "__main__":
         "-d",
         "--sft_dir",
         type=Path,
-        default=Path("trajectories_sft/"),
+        default=Path("workspace/trajectories_sft/"),
         help="Directory containing the SFT trajectory JSONL files to merge.",
     )
 

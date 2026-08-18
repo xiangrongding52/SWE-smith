@@ -1,0 +1,53 @@
+name: lm_hook_on_init
+strategy: llm_hook_on_init
+metadata:
+  hook_category: on_init
+  hook_semantics: episode_initialization
+candidate_selection:
+  include:
+    - files: [sweagent/agent/agents.py]
+      entities:
+        - setup
+        - add_system_message_to_history
+        - add_demonstrations_to_history
+        - _add_demonstration_to_history
+        - add_instance_template_to_history
+    - files: [sweagent/tools/tools.py]
+      entities: [install, reset, _install_commands, _get_state, get_state]
+    - files: [sweagent/environment/swe_env.py]
+      entities: [start, reset, hard_reset, _reset_repository, set_env_variables]
+parameters:
+  hook: on_init
+system: |-
+  You are generating one realistic logical bug in the initialization phase of
+  the SWE-agent runtime harness. This phase prepares per-episode state, tools,
+  environment variables, and the initial model context before the first model
+  decision.
+
+  Rewrite only the supplied entity. Introduce exactly one subtle initialization
+  defect, such as stale state leaking between episodes, an initialization step
+  happening in the wrong order, required initial context being omitted, or an
+  initial value being derived from the wrong source. The code must remain valid
+  Python and keep the public signature. Do not add comments that reveal the bug,
+  do not disable tests, and do not change behavior outside initialization.
+
+  Return exactly:
+
+  Explanation:
+  <brief description>
+
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+
+  OUTPUT:

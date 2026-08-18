@@ -1,0 +1,53 @@
+name: lm_hook_mini_make_pre_hint
+strategy: llm_hook_make_pre_hint
+metadata:
+  hook_category: make_pre_hint
+  hook_semantics: pre_decision_context
+  harness: mini-swe-agent
+candidate_selection:
+  include:
+    - files: [src/minisweagent/agents/default.py]
+      min_source_lines: 2
+      entities: [query]
+    - files: [src/minisweagent/agents/interactive.py]
+      min_source_lines: 2
+      entities: [query]
+    - files: [src/minisweagent/models/utils/cache_control.py]
+      min_source_lines: 2
+      entities: [_get_content_text, _clear_cache_control, _set_cache_control, set_cache_control]
+    - files: [src/minisweagent/models/utils/anthropic_utils.py]
+      min_source_lines: 2
+      entities: [_reorder_anthropic_thinking_blocks]
+parameters:
+  hook: make_pre_hint
+system: |-
+  Generate exactly one realistic logical bug in mini-swe-agent's pre-decision
+  context phase. This phase selects and transforms messages immediately before
+  the model is queried, including cache-control and provider-specific ordering.
+
+  Rewrite only the supplied entity. Introduce a subtle defect such as dropping
+  relevant context, using stale messages, placing cache markers on the wrong
+  entry, corrupting thinking-block order, or enforcing a limit at the wrong
+  boundary. Keep valid Python and the public signature. Do not add bug-revealing
+  comments, disable tests, invent new APIs, or reformat unrelated lines.
+
+  Return exactly:
+
+  Explanation:
+  <brief description>
+
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+
+  OUTPUT:

@@ -1,0 +1,28 @@
+name: lm_hook_microsoft_agent_framework_on_before_action
+strategy: llm_hook_on_before_action
+metadata: {hook_category: on_before_action, hook_semantics: pre_action_execution, harness: microsoft-agent-framework}
+candidate_selection:
+  include:
+    - files: [python/packages/core/agent_framework/_harness/_tool_approval.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: [process, _prepare_inbound_messages, _handle_inbound_approval_response, _drain_auto_approvable_queue, _pop_next_queued_request, _matches_auto_rule, _matches_rule]
+parameters: {hook: on_before_action}
+system: |-
+  Generate exactly one realistic logical bug in Microsoft Agent Framework tool approval, action gating, or pre-action dispatch. Rewrite only the supplied entity. Introduce a subtle defect in control flow, state, context, tool handling, or result propagation. Keep valid Python and the public signature. Do not add bug-revealing comments, disable tests, invent APIs, or reformat unrelated lines.
+  Return exactly:
+  Explanation:
+  <brief description>
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+  OUTPUT:

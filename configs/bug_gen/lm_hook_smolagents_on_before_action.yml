@@ -1,0 +1,33 @@
+name: lm_hook_smolagents_on_before_action
+strategy: llm_hook_on_before_action
+metadata: {hook_category: on_before_action, hook_semantics: action_dispatch, harness: smolagents}
+candidate_selection:
+  include:
+    - files: [src/smolagents/agents.py]
+      min_source_lines: 3
+      entities: [extract_action, process_tool_calls, execute_tool_call, process_single_tool_call]
+    - files: [src/smolagents/tools.py]
+      min_source_lines: 3
+      entities: [validate_tool_arguments, __call__]
+    - files: [src/smolagents/local_python_executor.py]
+      min_source_lines: 3
+      entities: [evaluate_python_code]
+parameters: {hook: on_before_action}
+system: |-
+  Generate exactly one realistic logical bug in smolagents immediately before action execution. Rewrite only the supplied entity. Subtly break action parsing, argument validation, tool dispatch, state substitution, or code execution. Keep valid Python and the public signature. Do not add bug-revealing comments, disable tests, invent APIs, or reformat unrelated lines.
+  Return exactly:
+  Explanation:
+  <brief description>
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+  OUTPUT:

@@ -16,6 +16,7 @@ python -m swesmith.bug_gen.llm.modify tkrajina__gpxpy.09fc46b3 --config_file con
 
 import argparse
 import dataclasses
+import fnmatch
 import shutil
 import jinja2
 import json
@@ -23,6 +24,7 @@ import litellm
 import logging
 import os
 import random
+import threading
 import yaml
 
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -54,6 +56,58 @@ logging.getLogger("LiteLLM").setLevel(logging.WARNING)
 litellm.suppress_debug_info = True
 
 
+def _matches_candidate_selector(candidate: CodeEntity, selector: dict) -> bool:
+    """Return whether a code entity matches one candidate-selection rule.
+
+    File patterns are matched against a normalized path and may be written
+    relative to the repository root. Entity patterns use shell-style globs.
+    Omitting either field makes that part of the rule unrestricted.
+    """
+
+    file_patterns = selector.get("files", [])
+    entity_patterns = selector.get("entities", [])
+    normalized_path = str(candidate.file_path).replace(os.sep, "/")
+    source_lines = candidate.line_end - candidate.line_start + 1
+
+    file_matches = not file_patterns or any(
+        fnmatch.fnmatch(normalized_path, pattern)
+        or fnmatch.fnmatch(normalized_path, f"*/{pattern.lstrip('/')}")
+        for pattern in file_patterns
+    )
+    entity_matches = not entity_patterns or any(
+        fnmatch.fnmatch(candidate.name, pattern) for pattern in entity_patterns
+    )
+    min_lines_matches = source_lines >= selector.get("min_source_lines", 1)
+    max_lines_matches = source_lines <= selector.get("max_source_lines", float("inf"))
+    return file_matches and entity_matches and min_lines_matches and max_lines_matches
+
+
+def filter_candidates(
+    candidates: list[CodeEntity], candidate_selection: dict | None
+) -> list[CodeEntity]:
+    """Filter entities with declarative include/exclude rules from a config.
+
+    Multiple include rules are ORed. Exclude rules are applied afterwards.
+    An absent selection block preserves the original lm_modify behaviour.
+    """
+
+    if not candidate_selection:
+        return candidates
+
+    include = candidate_selection.get("include", [])
+    exclude = candidate_selection.get("exclude", [])
+    selected = [
+        candidate
+        for candidate in candidates
+        if (
+            not include
+            or any(_matches_candidate_selector(candidate, rule) for rule in include)
+        )
+        and not any(_matches_candidate_selector(candidate, rule) for rule in exclude)
+    ]
+    return selected
+
+
 def gen_bug_from_code_lm(
     candidate: CodeEntity, configs: dict, n_bugs: int, model: str
 ) -> list[BugRewrite]:
@@ -78,6 +132,12 @@ def gen_bug_from_code_lm(
             field.name: getattr(candidate, field.name)
             for field in dataclasses.fields(candidate)
         }
+        candidate_dict.update(
+            {
+                "name": candidate.name,
+                "signature": candidate.signature,
+            }
+        )
         return template.render(**candidate_dict, **config.get("parameters", {}))
 
     def get_role(key: str) -> str:
@@ -92,7 +152,44 @@ def gen_bug_from_code_lm(
     ]
     # Remove empty messages
     messages = [x for x in messages if x["content"]]
-    response: Any = completion(model=model, messages=messages, n=n_bugs, temperature=1)
+    # Optional per-attempt nonce prevents a repeated candidate/config pair from
+    # producing the same patch hash when scaling large datasets.  It is only
+    # enabled by callers that explicitly set the environment variable.
+    generation_nonce = os.getenv("SWESMITH_GENERATION_NONCE")
+    if generation_nonce:
+        messages.append(
+            {
+                "role": "user",
+                "content": (
+                    "Generate an independent variant for this attempt. "
+                    f"Variation nonce: {generation_nonce}"
+                ),
+            }
+        )
+    # Allow an OpenAI-compatible relay (for example the local Luna config) to
+    # replace the default provider without changing the bug-gen CLI.  The
+    # variables are intentionally opt-in so existing DeepSeek invocations keep
+    # their previous behaviour.
+    completion_kwargs: dict[str, Any] = {}
+    relay_base = os.getenv("SWESMITH_LLM_API_BASE")
+    relay_key = os.getenv("SWESMITH_LLM_API_KEY")
+    reasoning_effort = os.getenv("SWESMITH_LLM_REASONING_EFFORT")
+    relay_timeout = os.getenv("SWESMITH_LLM_TIMEOUT")
+    if relay_base:
+        completion_kwargs["api_base"] = relay_base
+    if relay_key:
+        completion_kwargs["api_key"] = relay_key
+    if reasoning_effort:
+        completion_kwargs["reasoning_effort"] = reasoning_effort
+    if relay_timeout:
+        completion_kwargs["timeout"] = float(relay_timeout)
+    response: Any = completion(
+        model=model,
+        messages=messages,
+        n=n_bugs,
+        temperature=1,
+        **completion_kwargs,
+    )
     for choice in response.choices:
         message = choice.message
         explanation = (
@@ -106,7 +203,7 @@ def gen_bug_from_code_lm(
                 explanation=explanation,
                 cost=completion_cost(completion_response=response) / n_bugs,
                 output=message.content,
-                strategy="llm",
+                strategy=configs.get("strategy", "llm"),
             )
         )
     return bugs
@@ -134,7 +231,12 @@ def main(
     rp.clone()
     print("Extracting candidates...")
     candidates = rp.extract_entities()
-    print(f"{len(candidates)} candidates found in {repo}")
+    n_candidates_before_filter = len(candidates)
+    candidates = filter_candidates(candidates, configs.get("candidate_selection"))
+    print(
+        f"{len(candidates)} candidates selected from "
+        f"{n_candidates_before_filter} entities found in {repo}"
+    )
     if not candidates:
         print(f"No candidates found in {repo}.")
         return
@@ -156,6 +258,7 @@ def main(
     log_dir = LOG_DIR_BUG_GEN / repo
     log_dir.mkdir(parents=True, exist_ok=True)
     print(f"Logging bugs to {log_dir}")
+    repo_lock = threading.Lock()
 
     def _process_candidate(candidate: CodeEntity):
         # Run bug generation
@@ -171,10 +274,27 @@ def main(
             bug_path = f"{PREFIX_BUG}__{uuid_str}.diff"
 
             try:
+                metadata = bug.to_dict()
+                metadata.update(configs.get("metadata", {}))
+                metadata["candidate"] = {
+                    "file_path": candidate.file_path,
+                    "name": candidate.name,
+                    "line_start": candidate.line_start,
+                    "line_end": candidate.line_end,
+                }
                 with open(bug_dir / metadata_path, "w") as f:
-                    json.dump(bug.to_dict(), f, indent=2)
-                apply_code_change(candidate, bug)
-                patch = get_patch(repo, reset_changes=True)
+                    json.dump(metadata, f, indent=2)
+                # All workers share one clean checkout. LLM calls can run in
+                # parallel, but applying/resetting a rewrite must be atomic.
+                with repo_lock:
+                    try:
+                        apply_code_change(candidate, bug)
+                        patch = get_patch(repo, reset_changes=True)
+                    except Exception:
+                        # Recover the shared checkout before another worker
+                        # enters the critical section.
+                        get_patch(repo, reset_changes=True)
+                        raise
                 if not patch:
                     raise ValueError("Patch is empty.")
                 with open(bug_dir / bug_path, "w") as f:

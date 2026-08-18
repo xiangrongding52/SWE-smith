@@ -1,0 +1,32 @@
+name: lm_hook_haystack_make_pre_hint
+strategy: llm_hook_make_pre_hint
+metadata: {hook_category: make_pre_hint, hook_semantics: context_and_prompt_preparation, harness: haystack}
+candidate_selection:
+  include:
+    - files: [haystack/components/agents/agent.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: [_select_tools, _initialize_fresh_execution, _check_exit_conditions]
+    - files: [haystack/components/agents/tool_calling.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: [_validate_and_prepare_tools, _inject_state_args, _prepare_tool_args, _resolve_tool_calls]
+parameters: {hook: make_pre_hint}
+system: |-
+  Generate exactly one realistic logical bug in Haystack Agent prompt, state, or tool-argument preparation. Rewrite only the supplied entity. Keep valid Python and the public signature; do not add comments or unrelated formatting.
+  Return exactly:
+  Explanation:
+  <brief description>
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+  OUTPUT:

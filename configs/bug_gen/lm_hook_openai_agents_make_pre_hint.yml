@@ -1,0 +1,40 @@
+name: lm_hook_openai_agents_make_pre_hint
+strategy: llm_hook_make_pre_hint
+metadata: {hook_category: make_pre_hint, hook_semantics: context_and_prompt_preparation, harness: openai-agents-python}
+candidate_selection:
+  include:
+    - files: [src/agents/agent.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: ["get_system_prompt","get_prompt","prompt_with_handoff_instructions","nest_handoff_history","default_handoff_history_mapper","prepare_model_input_items"]
+    - files: [src/agents/extensions/handoff_prompt.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: ["get_system_prompt","get_prompt","prompt_with_handoff_instructions","nest_handoff_history","default_handoff_history_mapper","prepare_model_input_items"]
+    - files: [src/agents/handoffs/history.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: ["get_system_prompt","get_prompt","prompt_with_handoff_instructions","nest_handoff_history","default_handoff_history_mapper","prepare_model_input_items"]
+    - files: [src/agents/run_internal/items.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: ["get_system_prompt","get_prompt","prompt_with_handoff_instructions","nest_handoff_history","default_handoff_history_mapper","prepare_model_input_items"]
+parameters: {hook: make_pre_hint}
+system: |-
+  Generate exactly one realistic logical bug in openai-agents-python model context, instructions, or prompt preparation. Rewrite only the supplied entity. Introduce a subtle defect in runtime control flow, state, context, tool handling, or result propagation. Keep valid Python and the public signature. Do not add bug-revealing comments, disable tests, invent APIs, or reformat unrelated lines.
+  Return exactly:
+  Explanation:
+  <brief description>
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+  OUTPUT:

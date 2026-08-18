@@ -1,0 +1,15 @@
+Included:
+- SWE-smith source, configs, tests, scripts, and lockfile
+- Generated hook bugs and pytest validation reports
+- Task-instance and issue-generation data
+- Evaluation reports and SFT pilot output
+- DeepSeek Pro clean pilot trajectory
+- Migration scripts, documentation, and SWE-agent history-scrubbing patch
+
+Excluded:
+- .git and .venv
+- Docker images and build environments
+- Local source checkouts/mirror clones
+- API keys and GitHub tokens
+- Python caches and pytest caches
+- Rejected/debug-only bug artifacts

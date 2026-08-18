@@ -1,0 +1,51 @@
+name: lm_hook_aider_on_before_action
+strategy: llm_hook_on_before_action
+metadata:
+  hook_category: on_before_action
+  hook_semantics: pre_action_guardrail
+  harness: aider
+candidate_selection:
+  include:
+    - files: [aider/coders/base_coder.py]
+      min_source_lines: 2
+      entities: [prepare_to_edit, allowed_to_edit, parse_partial_args, run_shell_commands]
+    - files: [aider/coders/editblock_coder.py]
+      min_source_lines: 2
+      entities: [get_edits, find_original_update_blocks, find_filename]
+    - files: [aider/coders/udiff_coder.py]
+      min_source_lines: 2
+      entities: [get_edits, find_diffs, normalize_hunk]
+parameters:
+  hook: on_before_action
+system: |-
+  Generate exactly one realistic logical bug in Aider's pre-action phase. This
+  phase parses model edits, resolves target files, checks edit permissions and
+  prepares shell or patch actions before they modify the workspace.
+
+  Rewrite only the supplied entity. Introduce a subtle defect such as resolving
+  the wrong file, accepting an ambiguous edit block, losing part of a diff,
+  bypassing a permission condition, or parsing action arguments incorrectly.
+  Never create an unconditional force-action shortcut. Keep valid Python and
+  the public signature. Do not add bug-revealing comments, disable tests, invent
+  new APIs, or reformat unrelated lines.
+
+  Return exactly:
+
+  Explanation:
+  <brief description>
+
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+
+  OUTPUT:

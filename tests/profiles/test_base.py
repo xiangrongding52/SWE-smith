@@ -52,10 +52,12 @@ def test_image_name():
 def test_repo_profile_clone():
     """Test the RepoProfile.clone method, adapted from the original clone_repo test."""
     repo_profile = registry.get("mewwts__addict.75284f95")
+    # clone behavior is under test here; mirror discovery has its own mocked test.
+    repo_profile._cache_mirror_exists = True
     mirror_ssh = f"git@github.com:{repo_profile.mirror_name}.git"
 
     # Test public repo clone (HTTPS read URL, SSH push URL)
-    expected_dest = repo_profile.repo_name
+    expected_dest = str(Path("workspace/repos") / repo_profile.repo_name)
     with (
         patch.object(repo_profile, "_is_repo_private", return_value=False),
         patch("os.path.exists", return_value=False) as mock_exists,
@@ -103,6 +105,21 @@ def test_repo_profile_clone():
         clone_call = mock_run.call_args_list[0]
         assert custom_dest in clone_call.args[0]
         assert result == custom_dest
+        assert cloned is True
+
+    # Test configurable default repository root
+    configured_dest = str(Path("/data/swesmith-repos") / repo_profile.repo_name)
+    with (
+        patch.dict(os.environ, {"SWESMITH_REPOS_DIR": "/data/swesmith-repos"}),
+        patch.object(repo_profile, "_is_repo_private", return_value=False),
+        patch("pathlib.Path.mkdir") as mock_mkdir,
+        patch("os.path.exists", return_value=False),
+        patch("subprocess.run") as mock_run,
+    ):
+        result, cloned = repo_profile.clone()
+        mock_mkdir.assert_called_once_with(parents=True, exist_ok=True)
+        assert configured_dest in mock_run.call_args_list[0].args[0]
+        assert result == configured_dest
         assert cloned is True
 
     # Test when repo already exists
@@ -392,6 +409,7 @@ def test_clone_subprocess_error():
 
     with (
         patch.object(repo_profile, "_mirror_exists", return_value=True),
+        patch.object(repo_profile, "_is_repo_private", return_value=False),
         patch("os.path.exists", return_value=False),
         patch(
             "subprocess.run", side_effect=subprocess.CalledProcessError(1, "git clone")

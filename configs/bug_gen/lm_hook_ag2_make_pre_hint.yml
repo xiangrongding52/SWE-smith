@@ -1,0 +1,34 @@
+name: lm_hook_ag2_make_pre_hint
+strategy: llm_hook_make_pre_hint
+metadata: {hook_category: make_pre_hint, hook_semantics: context_and_prompt_preparation, harness: ag2}
+candidate_selection:
+  include:
+    - files: [ag2/agent.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: [_prepare_turn, _make_knowledge_tool, _build_subtask_toolkit, _filter_subtask_tools]
+    - files: [ag2/assembly.py]
+      min_source_lines: 3
+      max_source_lines: 300
+    - files: [ag2/history.py]
+      min_source_lines: 3
+      max_source_lines: 300
+parameters: {hook: make_pre_hint}
+system: |-
+  Generate exactly one realistic logical bug in AG2 prompt, history, context assembly, or pre-turn preparation. Rewrite only the supplied entity. Introduce a subtle defect in control flow, state, context, tool handling, or result propagation. Keep valid Python and the public signature. Do not add bug-revealing comments, disable tests, invent APIs, or reformat unrelated lines.
+  Return exactly:
+  Explanation:
+  <brief description>
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+  OUTPUT:

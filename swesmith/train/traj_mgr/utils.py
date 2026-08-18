@@ -11,8 +11,12 @@ XML_STR_REPLACES = ["old_str", "new_str", "file_text"]
 
 
 SYSTEM_PROMPT = yaml.safe_load(
-    (REPO_DIR / "agent" / "swesmith_infer.yaml").read_text()
+    (REPO_DIR / "configs" / "agents" / "swesmith_infer.yaml").read_text()
 )["agent"]["templates"]["system_template"]
+
+
+def _is_nonempty_query(query) -> bool:
+    return bool(query) and any(isinstance(m, dict) and m for m in query)
 
 
 def get_messages(traj: dict) -> list[dict]:
@@ -23,7 +27,6 @@ def get_messages(traj: dict) -> list[dict]:
     This is a bit of an approximation (e.g., requeries after blocked actions
     aren't fully captured)
     """
-    last_step = traj["trajectory"][-1]
     # There was a change in output formats in swe-agent 1.1.0:
     # https://swe-agent.com/latest/usage/trajectories/
     # For < 1.1.0, we had the 'messages' field that included messages
@@ -31,15 +34,16 @@ def get_messages(traj: dict) -> list[dict]:
     # it contains the submit/patch)
     # For >= 1.1.0, we have the 'query' field that includes messages that were the
     # direct input to the agent at that step (so do not need to exclude the last message)
-    if "messages" in last_step:
-        return last_step["messages"][:-1]
-    else:
-        if last_step["response"] in [
-            "Exit due to cost limit",
-            "Exit due to context window",
-        ]:
-            return traj["trajectory"][-2]["query"][:]
-        return last_step["query"][:]
+    #
+    # The final trajectory step (after submit/exit) may have an empty query, so
+    # walk backwards to find the last step that actually carries the message
+    # history.
+    for step in reversed(traj["trajectory"]):
+        if "messages" in step and step["messages"]:
+            return step["messages"][:-1]
+        if _is_nonempty_query(step.get("query")):
+            return step["query"][:]
+    return []
 
 
 def transform_traj_backticks(traj: dict) -> dict:

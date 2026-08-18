@@ -1,0 +1,53 @@
+instances:
+  type: swesmith
+  shuffle: false
+  deployment:
+    type: docker
+    python_standalone_dir: ""
+agent:
+  templates:
+    system_template: |-
+      You are a helpful software engineering assistant that can interact with a computer to solve tasks.
+    instance_template: |-
+      <uploaded_files>
+      {{working_dir}}
+      </uploaded_files>
+      I've uploaded a Python code repository in {{working_dir}}. Resolve the following issue:
+
+      <pr_description>
+      {{problem_statement}}
+      </pr_description>
+
+      Make minimal changes to non-test files. Inspect the relevant implementation, reproduce the failure where practical, fix it, and run focused tests before submitting. Do not modify tests.
+    next_step_template: |-
+      OBSERVATION:
+      {{observation}}
+    next_step_no_output_template: |-
+      Your command ran successfully and did not produce any output.
+  tools:
+    bundles:
+      - path: tools/registry
+      - path: tools/edit_anthropic
+      - path: tools/review_on_submit_m
+    registry_variables:
+      USE_FILEMAP: 'true'
+      SUBMIT_REVIEW_MESSAGES:
+        - |-
+          Review the diff, revert any test changes, run the relevant tests, and submit again.
+          <diff>
+          {{diff}}
+          </diff>
+    enable_bash_tool: true
+    parse_function:
+      type: function_calling
+    execution_timeout: 300
+  history_processors:
+    - type: cache_control
+      last_n_messages: 2
+  model:
+    name: deepseek/deepseek-v4-pro
+    max_output_tokens: 32768
+    api_key: $DEEPSEEK_API_KEY
+    per_instance_cost_limit: 5.0
+    per_instance_call_limit: 75
+    temperature: 0.0

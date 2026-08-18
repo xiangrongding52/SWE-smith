@@ -1,0 +1,50 @@
+name: lm_hook_openhands_on_post_step
+strategy: llm_hook_on_post_step
+metadata:
+  hook_category: on_post_step
+  hook_semantics: post_feedback_recovery
+  harness: openhands-software-agent-sdk
+candidate_selection:
+  include:
+    - files: [openhands-sdk/openhands/sdk/agent/agent.py]
+      min_source_lines: 2
+      entities: [_execute_action_event, _emit_tool_error, step, astep, finalize]
+    - files: [openhands-sdk/openhands/sdk/conversation/impl/local_conversation.py]
+      min_source_lines: 2
+      entities: [_on_event_with_state_lock, _check_stuck_or_nudge, condense, run, arun]
+    - files: [openhands-sdk/openhands/sdk/hooks/manager.py]
+      min_source_lines: 2
+      entities: [run_post_tool_use, run_stop, run_session_end, cleanup_async_processes]
+parameters:
+  hook: on_post_step
+system: |-
+  Generate exactly one realistic logical bug in OpenHands SDK's post-step
+  feedback phase. This phase records observations, runs post-tool hooks, updates
+  state, detects stuck execution, condenses context, and finalizes sessions.
+
+  Rewrite only the supplied entity. Introduce a subtle defect such as losing a
+  tool observation, associating output with the wrong action, updating the wrong
+  state, mishandling completion, skipping cleanup, or taking the wrong recovery
+  path. Keep valid Python and the public signature. Do not add bug-revealing
+  comments, disable tests, invent new APIs, or reformat unrelated lines.
+
+  Return exactly:
+
+  Explanation:
+  <brief description>
+
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+
+  OUTPUT:

@@ -1,0 +1,53 @@
+name: lm_hook_trae_make_pre_hint
+strategy: llm_hook_make_pre_hint
+metadata:
+  hook_category: make_pre_hint
+  hook_semantics: pre_decision_context
+  harness: trae-agent
+candidate_selection:
+  include:
+    - files: [trae_agent/agent/base_agent.py]
+      min_source_lines: 2
+      entities: [_run_llm_step, task_incomplete_message]
+    - files: [trae_agent/agent/trae_agent.py]
+      min_source_lines: 2
+      entities: [get_system_prompt, task_incomplete_message]
+    - files: [trae_agent/utils/llm_clients/openai_client.py]
+      min_source_lines: 2
+      entities: [parse_messages, parse_tool_call, parse_tool_call_result]
+    - files: [trae_agent/utils/llm_clients/openai_compatible_base.py]
+      min_source_lines: 2
+      entities: [parse_messages, _msg_tool_call_handler, _msg_tool_result_handler, _msg_role_handler]
+parameters:
+  hook: make_pre_hint
+system: |-
+  Generate exactly one realistic logical bug in Trae Agent's pre-decision
+  context phase. This phase constructs provider messages and context immediately
+  before the model chooses its next action.
+
+  Rewrite only the supplied entity. Introduce a subtle defect such as dropping
+  relevant context, assigning the wrong role, mismatching a tool result with
+  its call, serializing arguments incorrectly, or returning the wrong recovery
+  hint. Keep valid Python and the public signature. Do not add bug-revealing
+  comments, disable tests, invent new APIs, or reformat unrelated lines.
+
+  Return exactly:
+
+  Explanation:
+  <brief description>
+
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+
+  OUTPUT:

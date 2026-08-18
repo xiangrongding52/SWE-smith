@@ -1,0 +1,51 @@
+name: lm_hook_openhands_on_init
+strategy: llm_hook_on_init
+metadata:
+  hook_category: on_init
+  hook_semantics: episode_initialization
+  harness: openhands-software-agent-sdk
+candidate_selection:
+  include:
+    - files: [openhands-sdk/openhands/sdk/agent/agent.py]
+      min_source_lines: 2
+      entities: [model_post_init, init_state, prepare, aprepare]
+    - files: [openhands-sdk/openhands/sdk/conversation/impl/local_conversation.py]
+      min_source_lines: 2
+      entities: [__init__, _ensure_agent_ready, _ensure_plugins_loaded]
+    - files: [openhands-sdk/openhands/sdk/hooks/manager.py]
+      min_source_lines: 2
+      entities: [__init__, run_session_start]
+parameters:
+  hook: on_init
+system: |-
+  Generate exactly one realistic logical bug in OpenHands SDK's episode
+  initialization phase. This phase initializes agent and conversation state,
+  loads plugins and tools, and runs session-start hooks.
+
+  Rewrite only the supplied entity. Introduce a subtle defect such as leaking
+  state across conversations, loading the wrong tool set, skipping a required
+  session hook, dropping persisted state, or ordering initialization steps
+  incorrectly. Keep valid Python and the public signature. Do not add
+  bug-revealing comments, disable tests, invent new APIs, or reformat unrelated
+  lines.
+
+  Return exactly:
+
+  Explanation:
+  <brief description>
+
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+
+  OUTPUT:

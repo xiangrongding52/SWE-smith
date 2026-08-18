@@ -1,0 +1,32 @@
+name: lm_hook_haystack_on_post_step
+strategy: llm_hook_on_post_step
+metadata: {hook_category: on_post_step, hook_semantics: result_and_state_propagation, harness: haystack}
+candidate_selection:
+  include:
+    - files: [haystack/components/agents/agent.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: [_check_exit_conditions, _continue_after_exit_hooks, _continue_after_exit_hooks_async, close, close_async]
+    - files: [haystack/components/agents/tool_calling.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: [_merge_tool_outputs_into_state, _build_tool_result_message, _finalize_tool_result]
+parameters: {hook: on_post_step}
+system: |-
+  Generate exactly one realistic logical bug in Haystack Agent result propagation, exit handling, tool output, or state updates. Rewrite only the supplied entity. Keep valid Python and the public signature; do not add comments or unrelated formatting.
+  Return exactly:
+  Explanation:
+  <brief description>
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+  OUTPUT:

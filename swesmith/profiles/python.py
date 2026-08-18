@@ -1335,6 +1335,790 @@ class MonkeyType70c3acf6(PythonProfile):
 
 
 @dataclass
+class SWEAgent3ea751c0(PythonProfile):
+    """Execution profile for the SWE-agent coding-agent harness.
+
+    The mirror's ``main`` branch is a clean snapshot of ``commit``. Validated
+    task instances are pushed to the same repository as individual branches.
+    """
+
+    org_gh: str = "xiangrongding52"
+    owner: str = "SWE-agent"
+    repo: str = "SWE-agent"
+    commit: str = "3ea751c087f32b16e039a2233dd6eefecef325d5"
+    python_version: str = "3.11"
+    install_cmds: list[str] = field(
+        default_factory=lambda: ["python -m pip install -e '.[dev]'"]
+    )
+    test_cmd: str = (
+        "source /opt/miniconda3/bin/activate; "
+        f"conda activate {ENV_NAME}; "
+        "mkdir -p trajectories; "
+        "pytest -m 'not slow' "
+        "--ignore tests/test_run_hooks.py "
+        "--deselect tests/test_env_utils.py::test_get_associated_commit_urls "
+        "--deselect tests/test_run_replay.py::test_replay "
+        "--disable-warnings --color=no --tb=no --verbose"
+    )
+    timeout: int = 300
+    timeout_ref: int = 900
+
+    @property
+    def _env_yml(self) -> Path:
+        return Path("configs/profiles/swe_agent_3ea751c0.yml")
+
+    def _mirror_exists(self) -> bool:
+        return True
+
+
+@dataclass
+class MiniSWEAgentA83fcae8(PythonProfile):
+    """Execution profile for the minimal mini-swe-agent runtime harness."""
+
+    org_gh: str = "xiangrongding52"
+    owner: str = "SWE-agent"
+    repo: str = "mini-swe-agent"
+    commit: str = "a83fcae82d2a08f0ee0c688f9d137b3566c097f8"
+    python_version: str = "3.11"
+    install_cmds: list[str] = field(
+        default_factory=lambda: [
+            "git checkout a83fcae82d2a08f0ee0c688f9d137b3566c097f8",
+            "python -m pip install -e '.[dev]'",
+        ]
+    )
+    test_cmd: str = (
+        "source /opt/miniconda3/bin/activate; "
+        f"conda activate {ENV_NAME}; "
+        "pytest -m 'not slow' "
+        "--ignore tests/test_fire.py "
+        "--ignore tests/environments/extra/test_contree.py "
+        "--ignore tests/environments/extra/test_swerex_modal.py "
+        "--deselect tests/environments/test_local.py::test_local_environment_timeout_kills_child_process "
+        "--disable-warnings --color=no --tb=no --verbose"
+    )
+    timeout: int = 180
+    timeout_ref: int = 600
+
+    @property
+    def repo_name(self) -> str:
+        return "mini-swe-agent__mini-swe-agent.a83fcae8"
+
+    @property
+    def _env_yml(self) -> Path:
+        return Path("configs/profiles/mini_swe_agent_a83fcae8.yml")
+
+    def _mirror_exists(self) -> bool:
+        return True
+
+    def clone(self, dest: str | None = None) -> tuple[str, bool]:
+        path, cloned = super().clone(dest)
+        if cloned:
+            subprocess.run(
+                ["git", "-C", path, "checkout", "--detach", self.commit],
+                check=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+        return path, cloned
+
+
+@dataclass
+class TraeAgentE839e559(PythonProfile):
+    """Execution profile for ByteDance's Trae Agent runtime harness."""
+
+    org_gh: str = "xiangrongding52"
+    owner: str = "bytedance"
+    repo: str = "trae-agent"
+    commit: str = "e839e559ac61bdd0e057c375dd1dee391fee797d"
+    python_version: str = "3.12"
+    install_cmds: list[str] = field(
+        default_factory=lambda: [
+            "git checkout e839e559ac61bdd0e057c375dd1dee391fee797d",
+            "python -m pip install -e '.[test,evaluation]'",
+            "python -m pip install 'jsonpath-ng==1.7.0' 'pytest==8.4.0' 'pytest-asyncio==1.0.0'",
+        ]
+    )
+    test_cmd: str = (
+        "source /opt/miniconda3/bin/activate; "
+        f"conda activate {ENV_NAME}; "
+        "SKIP_OLLAMA_TEST=true SKIP_OPENROUTER_TEST=true SKIP_GOOGLE_TEST=true "
+        "pytest tests -m 'not slow and not integration' "
+        "--deselect tests/tools/test_bash_tool.py::TestBashTool::test_command_error_handling "
+        "--disable-warnings --color=no --tb=no --verbose"
+    )
+    timeout: int = 180
+    timeout_ref: int = 600
+
+    @property
+    def _env_yml(self) -> Path:
+        return Path("configs/profiles/trae_agent_e839e559.yml")
+
+    def _mirror_exists(self) -> bool:
+        return True
+
+    def clone(self, dest: str | None = None) -> tuple[str, bool]:
+        path, cloned = super().clone(dest)
+        if cloned:
+            subprocess.run(
+                ["git", "-C", path, "checkout", "--detach", self.commit],
+                check=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+        return path, cloned
+
+
+@dataclass
+class Aider5dc9490b(PythonProfile):
+    """Execution profile for Aider's coding-agent runtime harness."""
+
+    org_gh: str = "xiangrongding52"
+    owner: str = "Aider-AI"
+    repo: str = "aider"
+    commit: str = "5dc9490bb35f9729ef2c95d00a19ccd30c26339c"
+    python_version: str = "3.12"
+    install_cmds: list[str] = field(
+        default_factory=lambda: [
+            "git checkout 5dc9490bb35f9729ef2c95d00a19ccd30c26339c",
+            "apt-get -y update && apt-get install -y libportaudio2",
+            "python -m pip install pytest",
+            "python -m pip install -e .",
+        ]
+    )
+    test_cmd: str = (
+        "source /opt/miniconda3/bin/activate; "
+        f"conda activate {ENV_NAME}; "
+        "AIDER_ANALYTICS=false pytest tests/basic "
+        "--ignore=tests/basic/test_voice.py "
+        "--deselect tests/basic/test_io.py::TestInputOutput::test_color_initialization "
+        "--disable-warnings --color=no --tb=no --verbose"
+    )
+    timeout: int = 300
+    timeout_ref: int = 600
+
+    @property
+    def _env_yml(self) -> Path:
+        return Path("configs/profiles/aider_5dc9490b.yml")
+
+    def _mirror_exists(self) -> bool:
+        return True
+
+    def clone(self, dest: str | None = None) -> tuple[str, bool]:
+        path, cloned = super().clone(dest)
+        if cloned:
+            subprocess.run(
+                ["git", "-C", path, "checkout", "--detach", self.commit],
+                check=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+        return path, cloned
+
+
+@dataclass
+class OpenHandsSoftwareAgentSDK23ee276f(PythonProfile):
+    """Execution profile for the OpenHands software-agent SDK harness."""
+
+    org_gh: str = "xiangrongding52"
+    owner: str = "OpenHands"
+    repo: str = "software-agent-sdk"
+    commit: str = "23ee276f1c68f08123349d103754380f627d20c8"
+    python_version: str = "3.13"
+    install_cmds: list[str] = field(
+        default_factory=lambda: [
+            "git checkout 23ee276f1c68f08123349d103754380f627d20c8",
+            "python -m pip install uv",
+            "uv sync --frozen --group dev --python python",
+        ]
+    )
+    test_cmd: str = (
+        "source /opt/miniconda3/bin/activate; "
+        f"conda activate {ENV_NAME}; "
+        "CI=true uv run pytest "
+        "tests/sdk/agent "
+        "tests/sdk/hooks "
+        "tests/sdk/conversation/local "
+        "tests/sdk/context "
+        "-m 'not stress' --disable-warnings --color=no --tb=no --verbose"
+    )
+    timeout: int = 600
+    timeout_ref: int = 1800
+
+    @property
+    def _env_yml(self) -> Path:
+        return Path("configs/profiles/openhands_software_agent_sdk_23ee276f.yml")
+
+    def _mirror_exists(self) -> bool:
+        return True
+
+    def clone(self, dest: str | None = None) -> tuple[str, bool]:
+        path, cloned = super().clone(dest)
+        if cloned:
+            subprocess.run(
+                ["git", "-C", path, "checkout", "--detach", self.commit],
+                check=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+        return path, cloned
+
+
+@dataclass
+class SmolagentsE3a5b899(PythonProfile):
+    """Execution profile for Hugging Face's smolagents runtime harness."""
+
+    org_gh: str = "xiangrongding52"
+    owner: str = "huggingface"
+    repo: str = "smolagents"
+    commit: str = "e3a5b8994b301983b91c0325546e9dc82eab8cf0"
+    python_version: str = "3.12"
+    install_cmds: list[str] = field(
+        default_factory=lambda: [
+            "git checkout e3a5b8994b301983b91c0325546e9dc82eab8cf0",
+            "python -m pip install -e '.[mcp,openai]' pytest pytest-datadir pytest-timeout numpy pandas",
+        ]
+    )
+    test_cmd: str = (
+        "source /opt/miniconda3/bin/activate; "
+        f"conda activate {ENV_NAME}; "
+        "pytest tests/test_agents.py tests/test_memory.py tests/test_monitoring.py "
+        "tests/test_local_python_executor.py tests/test_tools.py tests/test_tool_validation.py "
+        "--deselect tests/test_agents.py::TestAgent::test_init_agent_with_different_toolsets "
+        "--deselect tests/test_agents.py::TestAgent::test_transformers_toolcalling_agent "
+        "--deselect tests/test_agents.py::TestMultiAgents::test_multiagents_save "
+        "--deselect tests/test_monitoring.py::MonitoringTester::test_streaming_agent_image_output "
+        "--deselect tests/test_monitoring.py::MonitoringTester::test_streaming_agent_text_output "
+        "--deselect tests/test_monitoring.py::MonitoringTester::test_streaming_with_agent_error "
+        "--deselect tests/test_local_python_executor.py::TestEvaluatePythonCode::test_can_import_scipy_if_explicitly_authorized "
+        "--deselect tests/test_local_python_executor.py::TestEvaluatePythonCode::test_can_import_sklearn_if_explicitly_authorized "
+        "--deselect tests/test_tools.py::test_launch_gradio_demo_does_not_raise "
+        "--deselect tests/test_tools.py::TestToolCollection::test_from_mcp "
+        "--deselect tests/test_tools.py::TestToolCollection::test_integration_from_mcp_with_streamable_http "
+        "--deselect tests/test_tools.py::TestToolCollection::test_integration_from_mcp_with_sse "
+        "--disable-warnings --color=no --tb=no --verbose"
+    )
+    timeout: int = 300
+    timeout_ref: int = 900
+
+    @property
+    def _env_yml(self) -> Path:
+        return Path("configs/profiles/smolagents_e3a5b899.yml")
+
+    def _mirror_exists(self) -> bool:
+        return True
+
+    def clone(self, dest: str | None = None) -> tuple[str, bool]:
+        path, cloned = super().clone(dest)
+        if cloned:
+            subprocess.run(
+                ["git", "-C", path, "checkout", "--detach", self.commit],
+                check=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+        return path, cloned
+
+
+@dataclass
+class QwenAgent31a4d36d(PythonProfile):
+    """Execution profile for the Qwen-Agent runtime harness."""
+
+    org_gh: str = "xiangrongding52"
+    owner: str = "QwenLM"
+    repo: str = "Qwen-Agent"
+    commit: str = "31a4d36d123688581a9e9744427272b33ce940e0"
+    python_version: str = "3.12"
+    install_cmds: list[str] = field(
+        default_factory=lambda: [
+            "git checkout 31a4d36d123688581a9e9744427272b33ce940e0",
+            "python -m pip install -e '.[rag,mcp]' pytest soundfile",
+        ]
+    )
+    test_cmd: str = (
+        "source /opt/miniconda3/bin/activate; "
+        f"conda activate {ENV_NAME}; "
+        "pytest tests/tools/test_keyword_search.py tests/tools/test_hybrid_search.py "
+        "--disable-warnings --color=no --tb=no --verbose"
+    )
+    timeout: int = 300
+    timeout_ref: int = 900
+
+    @property
+    def _env_yml(self) -> Path:
+        return Path("configs/profiles/qwen_agent_31a4d36d.yml")
+
+    def _mirror_exists(self) -> bool:
+        return True
+
+    def clone(self, dest: str | None = None) -> tuple[str, bool]:
+        path, cloned = super().clone(dest)
+        if cloned:
+            subprocess.run(
+                ["git", "-C", path, "checkout", "--detach", self.commit],
+                check=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+        return path, cloned
+
+
+@dataclass
+class PydanticAI6ff5c55(PythonProfile):
+    """Execution profile for the Pydantic AI runtime harness."""
+
+    org_gh: str = "xiangrongding52"
+    owner: str = "pydantic"
+    repo: str = "pydantic-ai"
+    commit: str = "d6ff5c55ada7067c77a211e39b2188cd2925e3d9"
+    python_version: str = "3.12"
+    install_cmds: list[str] = field(
+        default_factory=lambda: [
+            "python -m pip install 'uv>=0.9.25'",
+            "uv sync --frozen --package pydantic-ai-slim --group dev --no-group lint --python python",
+        ]
+    )
+    test_cmd: str = (
+        "source /opt/miniconda3/bin/activate; "
+        f"conda activate {ENV_NAME}; "
+        "uv run --package pydantic-ai-slim pytest tests/test_agent.py "
+        "tests/test_history_processor.py tests/test_tool_availability.py "
+        "tests/test_run_context_usage_limits.py "
+        "--disable-warnings --color=no --tb=no --verbose"
+    )
+    timeout: int = 600
+    timeout_ref: int = 1800
+
+    @property
+    def _env_yml(self) -> Path:
+        return Path("configs/profiles/pydantic_ai_d6ff5c55.yml")
+
+    def _mirror_exists(self) -> bool:
+        return True
+
+
+@dataclass
+class OpenAIAgentsFdcec696(PythonProfile):
+    """Execution profile for the OpenAI Agents Python runtime harness."""
+
+    org_gh: str = "xiangrongding52"
+    owner: str = "openai"
+    repo: str = "openai-agents-python"
+    commit: str = "fdcec69620cec75bd2a8c962155e56ac9415210f"
+    python_version: str = "3.12"
+    install_cmds: list[str] = field(
+        default_factory=lambda: [
+            "git checkout fdcec69620cec75bd2a8c962155e56ac9415210f",
+            "python -m pip install -e . pytest pytest-asyncio pytest-mock inline-snapshot httpx",
+        ]
+    )
+    test_cmd: str = (
+        "source /opt/miniconda3/bin/activate; "
+        f"conda activate {ENV_NAME}; "
+        "pytest tests/test_agent_runner.py tests/test_agent_runner_sync.py "
+        "tests/test_agent_hooks.py tests/test_global_hooks.py "
+        "tests/test_process_model_response.py tests/test_run_step_execution.py "
+        "tests/test_run_step_processing.py tests/test_tool_use_behavior.py "
+        "tests/test_handoff_tool.py tests/test_max_turns.py "
+        "--disable-warnings --color=no --tb=no --verbose"
+    )
+    timeout: int = 300
+    timeout_ref: int = 900
+
+    @property
+    def _env_yml(self) -> Path:
+        return Path("configs/profiles/openai_agents_fdcec696.yml")
+
+    def _mirror_exists(self) -> bool:
+        return True
+
+    def clone(self, dest: str | None = None) -> tuple[str, bool]:
+        path, cloned = super().clone(dest)
+        if cloned:
+            subprocess.run(
+                ["git", "-C", path, "checkout", "--detach", self.commit],
+                check=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+        return path, cloned
+
+
+@dataclass
+class GoogleADK735402d0(PythonProfile):
+    """Execution profile for Google's Agent Development Kit runtime."""
+
+    org_gh: str = "xiangrongding52"
+    owner: str = "google"
+    repo: str = "adk-python"
+    commit: str = "735402d01aaacf64eaf5034bf0517981c4886ce7"
+    python_version: str = "3.12"
+    install_cmds: list[str] = field(
+        default_factory=lambda: [
+            "git checkout 735402d01aaacf64eaf5034bf0517981c4886ce7",
+            "python -m pip install -e . pytest pytest-asyncio pytest-mock 'a2a-sdk>=0.3.4,<2'",
+        ]
+    )
+    test_cmd: str = (
+        "source /opt/miniconda3/bin/activate; "
+        f"conda activate {ENV_NAME}; "
+        "pytest tests/unittests/agents/test_base_agent.py "
+        "tests/unittests/agents/test_llm_agent_callbacks.py "
+        "tests/unittests/agents/test_loop_agent.py "
+        "tests/unittests/agents/test_parallel_agent.py "
+        "tests/unittests/agents/test_sequential_agent.py "
+        "tests/unittests/flows/llm_flows/test_base_llm_flow.py "
+        "tests/unittests/flows/llm_flows/test_functions_simple.py "
+        "tests/unittests/flows/llm_flows/test_tool_callbacks.py "
+        "tests/unittests/test_runners.py "
+        "--disable-warnings --color=no --tb=no --verbose"
+    )
+    timeout: int = 300
+    timeout_ref: int = 1200
+
+    @property
+    def _env_yml(self) -> Path:
+        return Path("configs/profiles/google_adk_735402d0.yml")
+
+    def _mirror_exists(self) -> bool:
+        return True
+
+    def clone(self, dest: str | None = None) -> tuple[str, bool]:
+        path, cloned = super().clone(dest)
+        if cloned:
+            subprocess.run(
+                ["git", "-C", path, "checkout", "--detach", self.commit],
+                check=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+        return path, cloned
+
+
+@dataclass
+class LangGraph644815f9(PythonProfile):
+    """Execution profile for LangGraph's Pregel agent runtime."""
+
+    org_gh: str = "xiangrongding52"
+    owner: str = "langchain-ai"
+    repo: str = "langgraph"
+    commit: str = "644815f9e5bc52ad8f7a5227a456227e9c3e639b"
+    python_version: str = "3.12"
+    install_cmds: list[str] = field(
+        default_factory=lambda: [
+            "git checkout 644815f9e5bc52ad8f7a5227a456227e9c3e639b",
+            "python -m pip install -e libs/checkpoint -e libs/checkpoint-sqlite -e libs/checkpoint-postgres -e libs/sdk-py -e libs/prebuilt -e libs/langgraph",
+            "python -m pip install pytest pytest-asyncio pytest-mock syrupy pytest-dotenv redis 'psycopg[binary]'",
+        ]
+    )
+    test_cmd: str = (
+        "source /opt/miniconda3/bin/activate; "
+        f"conda activate {ENV_NAME}; "
+        "pytest libs/langgraph/tests/test_runtime.py "
+        "libs/langgraph/tests/test_interruption.py "
+        "libs/langgraph/tests/test_retry.py "
+        "libs/langgraph/tests/test_state.py "
+        "-k 'not postgres and not sqlite_aes' "
+        "--disable-warnings --color=no --tb=no --verbose"
+    )
+    timeout: int = 600
+    timeout_ref: int = 1800
+
+    @property
+    def _env_yml(self) -> Path:
+        return Path("configs/profiles/langgraph_644815f9.yml")
+
+    def _mirror_exists(self) -> bool:
+        return True
+
+    def clone(self, dest: str | None = None) -> tuple[str, bool]:
+        path, cloned = super().clone(dest)
+        if cloned:
+            subprocess.run(
+                ["git", "-C", path, "checkout", "--detach", self.commit],
+                check=True,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
+        return path, cloned
+
+
+@dataclass
+class MicrosoftAgentFramework12621e0a(PythonProfile):
+    """Execution profile for Microsoft Agent Framework's Python harness."""
+
+    org_gh: str = "xiangrongding52"
+    owner: str = "microsoft"
+    repo: str = "agent-framework"
+    commit: str = "12621e0a746517068300f7b9445225c3ee2406ea"
+    python_version: str = "3.12"
+    install_cmds: list[str] = field(
+        default_factory=lambda: [
+            "python -m pip install -e python/packages/core",
+            "python -m pip install pytest pytest-asyncio pytest-timeout pytest-mock opentelemetry-sdk",
+        ]
+    )
+    test_cmd: str = (
+        "source /opt/miniconda3/bin/activate; "
+        f"conda activate {ENV_NAME}; "
+        "pytest python/packages/core/tests/core/test_harness_agent.py "
+        "python/packages/core/tests/core/test_harness_loop.py "
+        "python/packages/core/tests/core/test_harness_tool_approval.py "
+        "python/packages/core/tests/core/test_harness_todo.py "
+        "python/packages/core/tests/core/test_harness_background_agents.py "
+        "-o addopts='' -m 'not integration' "
+        "--disable-warnings --color=no --tb=no --verbose"
+    )
+    timeout: int = 600
+    timeout_ref: int = 1800
+
+    @property
+    def _env_yml(self) -> Path:
+        return Path("configs/profiles/microsoft_agent_framework_12621e0a.yml")
+
+    def _mirror_exists(self) -> bool:
+        return True
+
+
+@dataclass
+class CrewAI754d7323(PythonProfile):
+    """Execution profile for CrewAI's agent and crew runtime."""
+
+    org_gh: str = "xiangrongding52"
+    owner: str = "crewAIInc"
+    repo: str = "crewAI"
+    commit: str = "754d7323beb2fd042e33444a115ea2d5a47193f0"
+    python_version: str = "3.12"
+    install_cmds: list[str] = field(
+        default_factory=lambda: [
+            "python -m pip install -e lib/crewai-core -e lib/cli -e lib/crewai -e lib/crewai-files",
+            "python -m pip install pytest pytest-asyncio pytest-mock pytest-subprocess vcrpy pytest-recording pytest-randomly pytest-timeout pytest-xdist pytest-split",
+        ]
+    )
+    test_cmd: str = (
+        "source /opt/miniconda3/bin/activate; "
+        f"conda activate {ENV_NAME}; "
+        "pytest lib/crewai/tests/agents/test_agent.py "
+        "lib/crewai/tests/agents/test_agent_executor.py "
+        "lib/crewai/tests/agents/test_native_tool_calling.py "
+        "lib/crewai/tests/test_crew.py lib/crewai/tests/test_task.py "
+        "lib/crewai/tests/tools/test_tool_usage.py "
+        "-o addopts='' -k 'not anthropic and not gemini and not azure and not litellm and not from_repository and not kickoff_streaming_usage_metrics and not response_format_with_planning_and_tools and not agent_with_callbacks' "
+        "--disable-warnings --color=no --tb=no --verbose"
+    )
+    timeout: int = 900
+    timeout_ref: int = 2400
+
+    @property
+    def _env_yml(self) -> Path:
+        return Path("configs/profiles/crewai_754d7323.yml")
+
+    def _mirror_exists(self) -> bool:
+        return True
+
+
+@dataclass
+class AG256c69763(PythonProfile):
+    """Execution profile for AG2's executable Agent runtime."""
+
+    org_gh: str = "xiangrongding52"
+    owner: str = "ag2ai"
+    repo: str = "ag2"
+    commit: str = "56c69763991689ffb73b3daabb29ff7f3ee0c672"
+    python_version: str = "3.12"
+    install_cmds: list[str] = field(
+        default_factory=lambda: [
+            "python -m pip install -e .",
+            "python -m pip install pytest pytest-asyncio pytest-timeout pytest-mock dirty-equals",
+        ]
+    )
+    test_cmd: str = (
+        "source /opt/miniconda3/bin/activate; "
+        f"conda activate {ENV_NAME}; "
+        "pytest test/agent test/test_agent_composition.py "
+        "test/test_agent_resume.py test/tools/test_execution.py "
+        "test/middleware/test_agent_turns.py test/middleware/test_tool_execution.py "
+        "-o addopts='' "
+        "--disable-warnings --color=no --tb=no --verbose"
+    )
+    timeout: int = 600
+    timeout_ref: int = 1800
+
+    @property
+    def _env_yml(self) -> Path:
+        return Path("configs/profiles/ag2_56c69763.yml")
+
+    def _mirror_exists(self) -> bool:
+        return True
+
+
+@dataclass
+class AgentScope3a4e2ae3(PythonProfile):
+    """Execution profile for AgentScope's unified agent runtime."""
+
+    org_gh: str = "xiangrongding52"
+    owner: str = "agentscope-ai"
+    repo: str = "agentscope"
+    commit: str = "3a4e2ae3eec092bcf5fffd5049153fea89375e76"
+    python_version: str = "3.12"
+    install_cmds: list[str] = field(
+        default_factory=lambda: [
+            "git checkout 3a4e2ae3eec092bcf5fffd5049153fea89375e76",
+            "python -m pip install -e '.[service]' pytest pytest-asyncio pytest-mock",
+        ]
+    )
+    test_cmd: str = (
+        "source /opt/miniconda3/bin/activate; "
+        f"conda activate {ENV_NAME}; "
+        "pytest tests/agent_basic_test.py tests/agent_interrupt_test.py "
+        "tests/agent_injection_test.py tests/agent_structured_output_test.py "
+        "tests/toolkit_test.py tests/tool_middleware_test.py "
+        "tests/middleware_test.py tests/compress_context_test.py "
+        "tests/compress_tool_result_test.py tests/hitl_external_execution_test.py "
+        "tests/hitl_mixed_test.py tests/hitl_user_confirmation_test.py "
+        "--disable-warnings --color=no --tb=no --verbose"
+    )
+    timeout: int = 600
+    timeout_ref: int = 1800
+
+    @property
+    def _env_yml(self) -> Path:
+        return Path("configs/profiles/agentscope_3a4e2ae3.yml")
+
+    def _mirror_exists(self) -> bool:
+        return True
+
+
+@dataclass
+class Agno32e5fb9c(PythonProfile):
+    """Execution profile for Agno's agent, team, and workflow runtime."""
+
+    org_gh: str = "xiangrongding52"
+    owner: str = "agno-agi"
+    repo: str = "agno"
+    commit: str = "32e5fb9c2203fa98de19ca72750133a57a075899"
+    python_version: str = "3.12"
+    install_cmds: list[str] = field(
+        default_factory=lambda: [
+            "python -m pip install -e 'libs/agno[dev]'",
+        ]
+    )
+    test_cmd: str = (
+        "source /opt/miniconda3/bin/activate; "
+        f"conda activate {ENV_NAME}; "
+        "pytest "
+        "libs/agno/tests/unit/agent/test_basic.py "
+        "libs/agno/tests/unit/agent/test_agent_config.py "
+        "libs/agno/tests/unit/agent/test_agentic_state_schema.py "
+        "libs/agno/tests/unit/agent/test_apply_to_context.py "
+        "libs/agno/tests/unit/agent/test_run_options.py "
+        "libs/agno/tests/unit/agent/test_tool_error_events.py "
+        "libs/agno/tests/unit/workflow/test_workflow_config.py "
+        "libs/agno/tests/unit/workflow/test_workflow_run_params.py "
+        "--disable-warnings --color=no --tb=no --verbose"
+    )
+    timeout: int = 600
+    timeout_ref: int = 1800
+
+    @property
+    def _env_yml(self) -> Path:
+        return Path("configs/profiles/agno_32e5fb9c.yml")
+
+    def _mirror_exists(self) -> bool:
+        return True
+
+    def extract_entities(self, *args, **kwargs):
+        kwargs["dirs_include"] = [
+            "libs/agno/agno/agent",
+            "libs/agno/agno/workflow",
+        ]
+        return super().extract_entities(*args, **kwargs)
+
+
+@dataclass
+class LlamaAgentsB597b7ee(PythonProfile):
+    """Execution profile for LlamaIndex's event-driven agent workflows."""
+
+    org_gh: str = "xiangrongding52"
+    owner: str = "run-llama"
+    repo: str = "llama-agents"
+    commit: str = "b597b7eea1e2464b44da0337a5d87b0e022b43ca"
+    python_version: str = "3.12"
+    install_cmds: list[str] = field(
+        default_factory=lambda: [
+            "python -m pip install 'uv>=0.9.25'",
+            "uv sync --frozen --package llama-index-workflows --group dev --python python",
+        ]
+    )
+    test_cmd: str = (
+        "source /opt/miniconda3/bin/activate; "
+        f"conda activate {ENV_NAME}; "
+        "uv run --package llama-index-workflows pytest "
+        "packages/llama-index-workflows/tests/runtime/test_control_loop.py "
+        "packages/llama-index-workflows/tests/runtime/test_runtime_lifecycle.py "
+        "packages/llama-index-workflows/tests/runtime/test_state.py "
+        "packages/llama-index-workflows/tests/test_event.py "
+        "packages/llama-index-workflows/tests/test_handler.py "
+        "packages/llama-index-workflows/tests/test_retry_policy.py "
+        "--disable-warnings --color=no --tb=no --verbose"
+    )
+    timeout: int = 600
+    timeout_ref: int = 1800
+
+    @property
+    def _env_yml(self) -> Path:
+        return Path("configs/profiles/llama_agents_b597b7ee.yml")
+
+    def _mirror_exists(self) -> bool:
+        return True
+
+    def extract_entities(self, *args, **kwargs):
+        kwargs["dirs_include"] = [
+            "packages/llama-index-workflows/src/workflows",
+        ]
+        return super().extract_entities(*args, **kwargs)
+
+
+@dataclass
+class HaystackB8b5fd06(PythonProfile):
+    """Execution profile for Haystack's tool-calling Agent component."""
+
+    org_gh: str = "xiangrongding52"
+    owner: str = "deepset-ai"
+    repo: str = "haystack"
+    commit: str = "b8b5fd066e70da54cbfd45dc7c1f9c208d4491e3"
+    python_version: str = "3.12"
+    install_cmds: list[str] = field(
+        default_factory=lambda: [
+            "python -m pip install -e .",
+            "python -m pip install pytest pytest-asyncio pytest-mock openai",
+        ]
+    )
+    test_cmd: str = (
+        "source /opt/miniconda3/bin/activate; "
+        f"conda activate {ENV_NAME}; "
+        "pytest test/components/agents/test_agent.py "
+        "test/components/agents/test_agent_hooks.py "
+        "test/components/agents/test_tool_calling.py "
+        "test/components/agents/test_state_class.py "
+        "-m 'not integration' -o addopts='' "
+        "--disable-warnings --color=no --tb=no --verbose"
+    )
+    timeout: int = 600
+    timeout_ref: int = 1800
+
+    @property
+    def _env_yml(self) -> Path:
+        return Path("configs/profiles/haystack_b8b5fd06.yml")
+
+    def _mirror_exists(self) -> bool:
+        return True
+
+    def extract_entities(self, *args, **kwargs):
+        kwargs["dirs_include"] = ["haystack/components/agents"]
+        return super().extract_entities(*args, **kwargs)
+
+
+@dataclass
 class String2Stringc4a72f59(PythonProfile):
     owner: str = "stanfordnlp"
     repo: str = "string2string"

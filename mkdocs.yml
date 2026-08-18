@@ -71,6 +71,11 @@ nav:
     - Generate Issue Text: guides/issue_gen.md
     - Rate Difficulty: guides/difficulty_rating.md
     - Train SWE-agents: guides/train_swe_agent.md
+  - Dataset Production:
+    - Complete Pipeline: DATASET_PRODUCTION_PIPELINE.zh-CN.md
+    - Historical Review: SWE_SMITH_DATA_GENERATION_REVIEW.md
+    - Repository Audit: REPOSITORY_AUDIT_2026-08-19.zh-CN.md
+    - SFT Training Transfer: SFT_TRAINING_TRANSFER.md
   - Miscellaneous:
     - Build Python Environments: guides/env_construction_py.md
 plugins:

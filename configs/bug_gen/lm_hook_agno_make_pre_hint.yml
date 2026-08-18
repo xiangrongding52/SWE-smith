@@ -1,0 +1,32 @@
+name: lm_hook_agno_make_pre_hint
+strategy: llm_hook_make_pre_hint
+metadata: {hook_category: make_pre_hint, hook_semantics: context_and_prompt_preparation, harness: agno}
+candidate_selection:
+  include:
+    - files: [libs/agno/agno/agent/agent.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: [get_system_message, aget_system_message, get_relevant_docs_from_knowledge, aget_relevant_docs_from_knowledge, _prepare_tools]
+    - files: [libs/agno/agno/workflow/workflow.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: [_create_step_input, _get_workflow_data, _enrich_event_with_workflow_context, _transform_step_output_to_event]
+parameters: {hook: make_pre_hint}
+system: |-
+  Generate exactly one realistic logical bug in Agno context, instructions, prompt, or event preparation. Rewrite only the supplied entity. Keep valid Python and the public signature; do not add comments or unrelated formatting.
+  Return exactly:
+  Explanation:
+  <brief description>
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+  OUTPUT:

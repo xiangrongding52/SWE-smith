@@ -1,0 +1,32 @@
+name: lm_hook_haystack_on_before_action
+strategy: llm_hook_on_before_action
+metadata: {hook_category: on_before_action, hook_semantics: action_dispatch, harness: haystack}
+candidate_selection:
+  include:
+    - files: [haystack/components/agents/agent.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: [run, run_async, _run_step, _run_step_async, _continue_after_exit_hooks]
+    - files: [haystack/components/agents/tool_calling.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: [_run_tool, _process_tool_output, _make_context_bound_invoke, _make_bounded_invoke_async]
+parameters: {hook: on_before_action}
+system: |-
+  Generate exactly one realistic logical bug in Haystack Agent execution, tool dispatch, or async action handling. Rewrite only the supplied entity. Keep valid Python and the public signature; do not add comments or unrelated formatting.
+  Return exactly:
+  Explanation:
+  <brief description>
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+  OUTPUT:

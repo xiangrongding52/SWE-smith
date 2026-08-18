@@ -84,12 +84,12 @@ python -m swesmith.train.traj_mgr.collect_trajs \
     --eval_dir logs/run_evaluation/<run ID>/
 ```
 
-This will product an `ft_xml_*.jsonl` file under the `trajectories_sft/` folder.
+This will produce an `ft_xml_*.jsonl` file under the `workspace/trajectories_sft/` folder.
 This dataset can be used directly for SFT.
 
 3. Run training. First, upload the file to Modal
 ```bash
-modal volume put <volume> trajectories_sft/ft_xml_*.jsonl
+modal volume put <volume> workspace/trajectories_sft/ft_xml_*.jsonl
 ```
 
 Then, modify `config/train/full_ft_qwen_7b.yml` to point to the file in Modal.

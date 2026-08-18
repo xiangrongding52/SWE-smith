@@ -1,0 +1,51 @@
+name: lm_hook_aider_make_pre_hint
+strategy: llm_hook_make_pre_hint
+metadata:
+  hook_category: make_pre_hint
+  hook_semantics: pre_decision_context
+  harness: aider
+candidate_selection:
+  include:
+    - files: [aider/coders/base_coder.py]
+      min_source_lines: 2
+      entities: [get_repo_map, get_repo_messages, get_readonly_files_messages, get_chat_files_messages, format_chat_chunks, format_messages, check_tokens]
+    - files: [aider/repomap.py]
+      min_source_lines: 2
+      entities: [get_repo_map, get_ranked_tags, get_ranked_tags_map]
+    - files: [aider/history.py]
+      min_source_lines: 2
+      entities: [summarize, summarize_real, summarize_all]
+parameters:
+  hook: make_pre_hint
+system: |-
+  Generate exactly one realistic logical bug in Aider's pre-decision context
+  phase. This phase assembles chat-file content, repository maps, history
+  summaries and token-budget context before the model chooses its next edit.
+
+  Rewrite only the supplied entity. Introduce a subtle defect such as omitting
+  relevant files, ranking repository symbols incorrectly, assigning content to
+  the wrong message role, truncating the wrong context, or summarizing the wrong
+  history span. Keep valid Python and the public signature. Do not add
+  bug-revealing comments, disable tests, invent new APIs, or reformat unrelated
+  lines.
+
+  Return exactly:
+
+  Explanation:
+  <brief description>
+
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+
+  OUTPUT:

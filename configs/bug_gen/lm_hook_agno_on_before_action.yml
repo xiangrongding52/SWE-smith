@@ -1,0 +1,32 @@
+name: lm_hook_agno_on_before_action
+strategy: llm_hook_on_before_action
+metadata: {hook_category: on_before_action, hook_semantics: action_dispatch, harness: agno}
+candidate_selection:
+  include:
+    - files: [libs/agno/agno/agent/agent.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: [run, arun, continue_run, acontinue_run, get_tools]
+    - files: [libs/agno/agno/workflow/workflow.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: [_execute, _execute_stream, _call_custom_function, _create_step_input]
+parameters: {hook: on_before_action}
+system: |-
+  Generate exactly one realistic logical bug in Agno action dispatch, agent execution, or workflow step execution. Rewrite only the supplied entity. Keep valid Python and the public signature; do not add comments or unrelated formatting.
+  Return exactly:
+  Explanation:
+  <brief description>
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+  OUTPUT:

@@ -1,0 +1,32 @@
+name: lm_hook_llama_agents_on_before_action
+strategy: llm_hook_on_before_action
+metadata: {hook_category: on_before_action, hook_semantics: action_dispatch, harness: llama-agents}
+candidate_selection:
+  include:
+    - files: [packages/llama-index-workflows/src/workflows/workflow.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: [run, _validate, _create_step_input]
+    - files: [packages/llama-index-workflows/src/workflows/runtime/control_loop/runner.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: [run, step, _run_step, _handle_command]
+parameters: {hook: on_before_action}
+system: |-
+  Generate exactly one realistic logical bug in LlamaIndex workflow action dispatch or control-loop execution. Rewrite only the supplied entity. Keep valid Python and the public signature; do not add comments or unrelated formatting.
+  Return exactly:
+  Explanation:
+  <brief description>
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+  OUTPUT:

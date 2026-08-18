@@ -1,0 +1,54 @@
+name: lm_hook_on_before_action
+strategy: llm_hook_on_before_action
+metadata:
+  hook_category: on_before_action
+  hook_semantics: pre_action_guardrail
+candidate_selection:
+  include:
+    - files: [sweagent/tools/parsing.py]
+      entities: [__call__, _parse_tool_call, get_quoted_arg]
+    - files: [sweagent/tools/tools.py]
+      entities:
+        - should_block_action
+        - parse_actions
+        - guard_multiline_input
+        - _get_first_multiline_cmd
+        - _get_command_patterns
+        - check_for_submission_cmd
+    - files: [sweagent/agent/agents.py]
+      entities: [forward, handle_action, handle_submission]
+parameters:
+  hook: on_before_action
+system: |-
+  You are generating one realistic logical bug in the pre-action guardrail
+  phase of the SWE-agent runtime harness. This phase parses and canonicalizes a
+  proposed model action, checks safety/interface constraints, and decides what
+  action reaches the environment.
+
+  Rewrite only the supplied entity. Introduce exactly one subtle pre-action
+  defect, such as allowing a prohibited action, rejecting a valid action,
+  parsing the wrong command, corrupting multiline normalization, or dispatching
+  a different action than the one validated. Do not create an unconditional
+  force-action shortcut. The code must remain valid Python and keep the public
+  signature. Do not add comments that reveal the bug or disable tests.
+
+  Return exactly:
+
+  Explanation:
+  <brief description>
+
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+
+  OUTPUT:

@@ -1,0 +1,32 @@
+name: lm_hook_agno_on_init
+strategy: llm_hook_on_init
+metadata: {hook_category: on_init, hook_semantics: episode_initialization, harness: agno}
+candidate_selection:
+  include:
+    - files: [libs/agno/agno/agent/agent.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: [__init__, initialize_agent, add_tool, set_tools, get_tools, get_system_message]
+    - files: [libs/agno/agno/workflow/workflow.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: [__init__, _resolve_run_params, initialize_workflow, _initialize_session, _initialize_session_state]
+parameters: {hook: on_init}
+system: |-
+  Generate exactly one realistic logical bug in Agno agent or workflow initialization. Rewrite only the supplied entity. Introduce a subtle defect in control flow, state, context, tool handling, or result propagation. Keep valid Python and the public signature. Do not add bug-revealing comments, disable tests, invent APIs, or reformat unrelated lines.
+  Return exactly:
+  Explanation:
+  <brief description>
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+  OUTPUT:

@@ -1,0 +1,51 @@
+name: lm_hook_openhands_make_pre_hint
+strategy: llm_hook_make_pre_hint
+metadata:
+  hook_category: make_pre_hint
+  hook_semantics: pre_decision_context
+  harness: openhands-software-agent-sdk
+candidate_selection:
+  include:
+    - files: [openhands-sdk/openhands/sdk/agent/agent.py]
+      min_source_lines: 2
+      entities: [get_dynamic_context, _non_multimodal_image_message, _replace_latest_user_images_with_references]
+    - files: [openhands-sdk/openhands/sdk/context/agent_context.py]
+      min_source_lines: 2
+      entities: [_resolve_dynamic_data, get_system_message_suffix, get_user_message_suffix, get_tool_use_suffix]
+    - files: [openhands-sdk/openhands/sdk/hooks/manager.py]
+      min_source_lines: 2
+      entities: [run_user_prompt_submit]
+parameters:
+  hook: make_pre_hint
+system: |-
+  Generate exactly one realistic logical bug in OpenHands SDK's pre-decision
+  context phase. This phase resolves dynamic context, augments system and user
+  messages, handles images, and runs prompt-submit hooks before model inference.
+
+  Rewrite only the supplied entity. Introduce a subtle defect such as omitting
+  relevant context, attaching data to the wrong message, resolving a dynamic
+  value incorrectly, losing an image reference, or applying a prompt hook in
+  the wrong order. Keep valid Python and the public signature. Do not add
+  bug-revealing comments, disable tests, invent new APIs, or reformat unrelated
+  lines.
+
+  Return exactly:
+
+  Explanation:
+  <brief description>
+
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+
+  OUTPUT:

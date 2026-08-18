@@ -40,12 +40,58 @@ def filter_<criteria>(code_entity: CodeEntity) -> bool:
     return False
 ```
 
+## Restricting generation to runtime lifecycle categories
+
+`lm_modify` also accepts declarative candidate selectors. Include rules are
+ORed, then exclude rules are applied. File paths are repository-relative glob
+patterns and entity names support shell-style globs.
+Selectors may also set `min_source_lines` or `max_source_lines`; this is useful
+for excluding one-line abstract protocol stubs from LLM rewrites.
+
+```yaml
+strategy: llm_hook_on_before_action
+metadata:
+  hook_category: on_before_action
+candidate_selection:
+  include:
+    - files: [sweagent/tools/parsing.py]
+      entities: [__call__, _parse_tool_call]
+  exclude:
+    - entities: [debug_*]
+```
+
+The optional `strategy` becomes the generated bug's strategy, while arbitrary
+values under `metadata` are copied to its metadata JSON. Candidate file, entity,
+and line information are recorded automatically. Configurations without these
+fields retain the previous behavior.
+
+The fixed SWE-agent profile has four Harness-R1-inspired category configs:
+
+- `lm_hook_on_init.yml`
+- `lm_hook_make_pre_hint.yml`
+- `lm_hook_on_before_action.yml`
+- `lm_hook_on_post_step.yml`
+
+These categorize existing SWE-agent lifecycle code; they do not add a new hook
+runtime API to SWE-agent.
+
+For example, after exporting the provider API key, generate `on_init` bugs with:
+
+```bash
+uv run python -m swesmith.bug_gen.llm.modify \
+    SWE-agent__SWE-agent.3ea751c0 \
+    --config_file configs/bug_gen/lm_hook_on_init.yml \
+    --model deepseek/deepseek-v4-flash \
+    --n_bugs 1 \
+    --n_workers 1
+```
+
 Once you create the `.yaml` with a specified criteria, from this repo, run:
 ```bash
-python -m swesmith.bug_gen.llm.modify \
-    --repo datamade/usaddress \
+uv run python -m swesmith.bug_gen.llm.modify \
+    tkrajina__gpxpy.09fc46b3 \
+    --config_file configs/bug_gen/lm_modify.yml \
     --model openai/gpt-4o \
-    --prompt_config configs/bug_gen/func_<your config>.yml \
-    --n_workers 4  # 4 parallel queries to LM etc.
+    --n_workers 1
 ```
-where `--repo` should point to one of the repositories [here](https://github.com/orgs/swesmith/repositories). (Note: should just be `<owner>/<repo>`, without the `.<commit>`)
+The positional repository name must match a registered RepoProfile.

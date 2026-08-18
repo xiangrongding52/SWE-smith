@@ -1,0 +1,33 @@
+name: lm_hook_smolagents_on_post_step
+strategy: llm_hook_on_post_step
+metadata: {hook_category: on_post_step, hook_semantics: post_step_accounting, harness: smolagents}
+candidate_selection:
+  include:
+    - files: [src/smolagents/agents.py]
+      min_source_lines: 3
+      entities: [_finalize_step, _handle_max_steps_reached]
+    - files: [src/smolagents/monitoring.py]
+      min_source_lines: 3
+      entities: [update_metrics]
+    - files: [src/smolagents/memory.py]
+      min_source_lines: 3
+      entities: [replay, reset]
+parameters: {hook: on_post_step}
+system: |-
+  Generate exactly one realistic logical bug in smolagents post-step handling. Rewrite only the supplied entity. Subtly break result finalization, max-step behavior, metrics, or memory updates while preserving valid Python and the public signature. Do not add bug-revealing comments, disable tests, invent APIs, or reformat unrelated lines.
+  Return exactly:
+  Explanation:
+  <brief description>
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+  OUTPUT:

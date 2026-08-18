@@ -1,0 +1,32 @@
+name: lm_hook_llama_agents_on_post_step
+strategy: llm_hook_on_post_step
+metadata: {hook_category: on_post_step, hook_semantics: result_and_state_propagation, harness: llama-agents}
+candidate_selection:
+  include:
+    - files: [packages/llama-index-workflows/src/workflows/handler.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: [_handle_result_task_done, stream_events, send_event, cancel_run]
+    - files: [packages/llama-index-workflows/src/workflows/runtime/control_loop/runner.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: [_handle_command, _process_result, _emit_event]
+parameters: {hook: on_post_step}
+system: |-
+  Generate exactly one realistic logical bug in LlamaIndex workflow result handling, event delivery, cancellation, or state propagation. Rewrite only the supplied entity. Keep valid Python and the public signature; do not add comments or unrelated formatting.
+  Return exactly:
+  Explanation:
+  <brief description>
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+  OUTPUT:

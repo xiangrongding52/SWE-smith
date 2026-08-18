@@ -1,0 +1,20 @@
+diff --git a/sweagent/run/batch_instances.py b/sweagent/run/batch_instances.py
+--- a/sweagent/run/batch_instances.py
++++ b/sweagent/run/batch_instances.py
+@@ -421,7 +421,17 @@ class SWESmithInstances(BaseModel, AbstractInstanceSource):
+             instances.append(
+                 BatchInstance(
+-                    env=EnvironmentConfig(deployment=deployment, repo=repo),
++                    env=EnvironmentConfig(
++                        deployment=deployment,
++                        repo=repo,
++                        post_startup_commands=[
++                            "cd /testbed && rm -rf .git && git init && "
++                            "git config user.email swesmith@example.com && "
++                            "git config user.name SWE-smith && git add -A && "
++                            "git commit -m 'Task snapshot'",
++                        ],
++                    ),
+                     problem_statement=problem_statement,
+                 )
+             )

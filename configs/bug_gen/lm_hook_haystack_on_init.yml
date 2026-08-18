@@ -1,0 +1,28 @@
+name: lm_hook_haystack_on_init
+strategy: llm_hook_on_init
+metadata: {hook_category: on_init, hook_semantics: episode_initialization, harness: haystack}
+candidate_selection:
+  include:
+    - files: [haystack/components/agents/agent.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: [__init__, _register_prompt_variables, warm_up, clone, _initialize_fresh_execution, _select_tools]
+parameters: {hook: on_init}
+system: |-
+  Generate exactly one realistic logical bug in Haystack Agent initialization or execution-state setup. Rewrite only the supplied entity. Keep valid Python and the public signature; do not add comments or unrelated formatting.
+  Return exactly:
+  Explanation:
+  <brief description>
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+  OUTPUT:

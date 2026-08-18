@@ -1,0 +1,36 @@
+name: lm_hook_crewai_make_pre_hint
+strategy: llm_hook_make_pre_hint
+metadata: {hook_category: make_pre_hint, hook_semantics: context_and_prompt_preparation, harness: crewai}
+candidate_selection:
+  include:
+    - files: [lib/crewai/src/crewai/agent/core.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: [_prepare_task_execution, _finalize_task_prompt, _build_execution_prompt, _get_knowledge_search_query]
+    - files: [lib/crewai/src/crewai/utilities/prompts.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: [task_execution, _build_date_block, _build_skill_block, _build_prompt]
+    - files: [lib/crewai/src/crewai/crew.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: [_get_context]
+parameters: {hook: make_pre_hint}
+system: |-
+  Generate exactly one realistic logical bug in CrewAI prompt, task context, memory context, or instruction preparation. Rewrite only the supplied entity. Introduce a subtle defect in control flow, state, context, tool handling, or result propagation. Keep valid Python and the public signature. Do not add bug-revealing comments, disable tests, invent APIs, or reformat unrelated lines.
+  Return exactly:
+  Explanation:
+  <brief description>
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+  OUTPUT:

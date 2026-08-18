@@ -1,0 +1,61 @@
+name: lm_hook_mini_on_post_step
+strategy: llm_hook_on_post_step
+metadata:
+  hook_category: on_post_step
+  hook_semantics: post_feedback_recovery
+  harness: mini-swe-agent
+candidate_selection:
+  include:
+    - files: [src/minisweagent/agents/default.py]
+      min_source_lines: 2
+      entities: [add_messages, handle_uncaught_exception, execute_actions, step, save]
+    - files: [src/minisweagent/agents/interactive.py]
+      min_source_lines: 2
+      entities: [execute_actions, _add_observation_messages, _check_for_new_task_or_submit]
+    - files: [src/minisweagent/models/utils/actions_text.py]
+      min_source_lines: 2
+      entities: [format_observation_messages]
+    - files: [src/minisweagent/models/utils/actions_toolcall.py]
+      min_source_lines: 2
+      entities: [format_toolcall_observation_messages]
+    - files: [src/minisweagent/models/utils/actions_toolcall_response.py]
+      min_source_lines: 2
+      entities: [_format_error_message, format_toolcall_observation_messages]
+    - files: [src/minisweagent/environments/local.py]
+      min_source_lines: 2
+      entities: [_check_finished]
+parameters:
+  hook: on_post_step
+system: |-
+  Generate exactly one realistic logical bug in mini-swe-agent's post-feedback
+  phase. This phase turns environment outputs into observations, detects task
+  completion, updates the trajectory, and handles recoverable or terminal
+  feedback after an action.
+
+  Rewrite only the supplied entity. Introduce a subtle defect such as losing an
+  observation, associating output with the wrong tool call, misdetecting the
+  completion marker, updating message history incorrectly, or taking the wrong
+  recovery/termination path. Keep valid Python and the public signature. Do not
+  add bug-revealing comments, disable tests, invent new APIs, or reformat
+  unrelated lines.
+
+  Return exactly:
+
+  Explanation:
+  <brief description>
+
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+
+  OUTPUT:

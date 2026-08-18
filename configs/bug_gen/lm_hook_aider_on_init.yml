@@ -1,0 +1,44 @@
+name: lm_hook_aider_on_init
+strategy: llm_hook_on_init
+metadata:
+  hook_category: on_init
+  hook_semantics: episode_initialization
+  harness: aider
+candidate_selection:
+  include:
+    - files: [aider/coders/base_coder.py]
+      min_source_lines: 2
+      entities: [create, __init__, init_before_message, setup_lint_cmds]
+parameters:
+  hook: on_init
+system: |-
+  Generate exactly one realistic logical bug in Aider's episode initialization
+  phase. This phase creates a coder, initializes per-session state, selects the
+  edit format and model, and prepares lint and repository integrations.
+
+  Rewrite only the supplied entity. Introduce a subtle defect such as leaking
+  state between sessions, selecting the wrong model or edit format, dropping an
+  initialization option, or initializing components in the wrong order. Keep
+  valid Python and the public signature. Do not add bug-revealing comments,
+  disable tests, invent new APIs, or reformat unrelated lines.
+
+  Return exactly:
+
+  Explanation:
+  <brief description>
+
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+
+  OUTPUT:

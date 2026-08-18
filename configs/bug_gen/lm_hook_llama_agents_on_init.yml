@@ -1,0 +1,32 @@
+name: lm_hook_llama_agents_on_init
+strategy: llm_hook_on_init
+metadata: {hook_category: on_init, hook_semantics: episode_initialization, harness: llama-agents}
+candidate_selection:
+  include:
+    - files: [packages/llama-index-workflows/src/workflows/workflow.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: [__init__, _validate_valid_step_message, _get_steps, validate]
+    - files: [packages/llama-index-workflows/src/workflows/handler.py]
+      min_source_lines: 3
+      max_source_lines: 300
+      entities: [__init__, _wait_for_result]
+parameters: {hook: on_init}
+system: |-
+  Generate exactly one realistic logical bug in LlamaIndex workflow or handler initialization. Rewrite only the supplied entity. Keep valid Python and the public signature; do not add comments or unrelated formatting.
+  Return exactly:
+  Explanation:
+  <brief description>
+  Bugged Code:
+  ```python
+  <complete rewritten entity>
+  ```
+demonstration: ""
+instance: |-
+  Hook category: {{hook}}
+  File: {{file_path}}
+  Entity: {{name}}
+  <INPUT>
+  {{src_code}}
+  </INPUT>
+  OUTPUT:
