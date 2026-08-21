@@ -1,0 +1,2659 @@
+<!DOCTYPE html><html lang="en" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://swe-smith.com/SWE_SMITH_DATA_GENERATION_REVIEW/">
+      
+      
+        <link rel="prev" href="../DATASET_PRODUCTION_PIPELINE.zh-CN/">
+      
+      
+        <link rel="next" href="../REPOSITORY_AUDIT_2026-08-19.zh-CN/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/swesmith_logo.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Historical Review - SWE-smith Documentation</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+  
+  
+  
+  
+  <style>:root{--md-annotation-icon:url('data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%3E%3Cpath%20d%3D%22M22%2012a10%2010%200%200%201-10%2010A10%2010%200%200%201%202%2012%2010%2010%200%200%201%2012%202a10%2010%200%200%201%2010%2010m-12%206%206-6-6-6-1.4%201.4%204.6%204.6-4.6%204.6z%22/%3E%3C/svg%3E');}</style>
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/_mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../css/custom.css">
+    
+      <link rel="stylesheet" href="../css/mkdocstrings.css">
+    
+      <link rel="stylesheet" href="../css/bubbles.css">
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+  
+
+
+  
+  
+
+<script id="__analytics">function __md_analytics(){function e(){dataLayer.push(arguments)}window.dataLayer=window.dataLayer||[],e("js",new Date),e("config","G-T5P2NYGJYR"),document.addEventListener("DOMContentLoaded",(function(){document.forms.search&&document.forms.search.query.addEventListener("blur",(function(){this.value&&e("event","search",{search_term:this.value})}));document$.subscribe((function(){var t=document.forms.feedback;if(void 0!==t)for(var a of t.querySelectorAll("[type=submit]"))a.addEventListener("click",(function(a){a.preventDefault();var n=document.location.pathname,d=this.getAttribute("data-md-value");e("event","feedback",{page:n,data:d}),t.firstElementChild.disabled=!0;var r=t.querySelector(".md-feedback__note [data-md-value='"+d+"']");r&&(r.hidden=!1)})),t.hidden=!1})),location$.subscribe((function(t){e("config","G-T5P2NYGJYR",{page_path:t.pathname})}))}));var t=document.createElement("script");t.async=!0,t.src="https://www.googletagmanager.com/gtag/js?id=G-T5P2NYGJYR",document.getElementById("__analytics").insertAdjacentElement("afterEnd",t)}</script>
+  
+    <script>"undefined"!=typeof __md_analytics&&__md_analytics()</script>
+  
+
+    
+    
+  <link href="../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#swe-smith-agent-harness-bug-1113" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+        <aside class="md-banner">
+          <div class="md-banner__inner md-grid md-typeset">
+            
+              <button class="md-banner__button md-icon" aria-label="Don't show this again">
+                
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+              </button>
+            
+            
+📣 Check out <a href="https://mini-swe-agent.com">Mini-SWE-Agent</a>, an AI agent implemented in 100 lines that achieves 65% on SWE-bench verified!
+
+          </div>
+          
+            <script>var el=document.querySelector("[data-md-component=announce]");if(el){var content=el.querySelector(".md-typeset");__md_hash(content.innerHTML)===__md_get("__announce")&&(el.hidden=!0)}</script>
+          
+        </aside>
+      
+    </div>
+    
+      <div data-md-color-scheme="default" data-md-component="outdated" hidden="">
+        
+      </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow md-header--lifted" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="SWE-smith Documentation" class="md-header__button md-logo" aria-label="SWE-smith Documentation" data-md-component="logo">
+      
+  <img src="../assets/swesmith_logo.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            SWE-smith Documentation
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Historical Review
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" aria-label="Switch to light mode" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m14.3 16-.7-2h-3.2l-.7 2H7.8L11 7h2l3.2 9zM20 8.69V4h-4.69L12 .69 8.69 4H4v4.69L.69 12 4 15.31V20h4.69L12 23.31 15.31 20H20v-4.69L23.31 12zm-9.15 3.96h2.3L12 9z"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="deep-orange" aria-label="Switch to dark mode" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Switch to dark mode" for="__palette_2" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="deep-orange" aria-label="Switch to light mode" type="radio" name="__palette" id="__palette_2">
+    
+      <label class="md-header__button md-icon" title="Switch to light mode" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+      <div class="md-header__source">
+        <a href="https://github.com/SWE-bench/SWE-smith" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    SWE-bench/SWE-smith
+  </div>
+</a>
+      </div>
+    
+  </nav>
+  
+    
+      
+<nav class="md-tabs" aria-label="Tabs" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href=".." class="md-tabs__link">
+        
+  
+  
+    
+  
+  Home
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../getting_started/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Getting started
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../guides/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Tutorials
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../DATASET_PRODUCTION_PIPELINE.zh-CN/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Dataset Production
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../guides/env_construction_py/" class="md-tabs__link">
+          
+  
+  
+    
+  
+  Miscellaneous
+
+        </a>
+      </li>
+    
+  
+
+      
+    </ul>
+  </div>
+</nav>
+    
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="SWE-smith Documentation" class="md-nav__button md-logo" aria-label="SWE-smith Documentation" data-md-component="logo">
+      
+  <img src="../assets/swesmith_logo.png" alt="logo">
+
+    </a>
+    SWE-smith Documentation
+  </label>
+  
+    <div class="md-nav__source">
+      <a href="https://github.com/SWE-bench/SWE-smith" title="Go to repository" class="md-source" data-md-component="source">
+  <div class="md-source__icon md-icon">
+    
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
+  </div>
+  <div class="md-source__repository">
+    SWE-bench/SWE-smith
+  </div>
+</a>
+    </div>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href=".." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Home
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../getting_started/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting started
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_2" id="__nav_2_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Getting started
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting_started/installation/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Installation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting_started/assets/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Assets
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting_started/quickstart/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Quickstart
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+          
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3">
+        
+          
+          <div class="md-nav__link md-nav__container">
+            <a href="../guides/" class="md-nav__link ">
+              
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Tutorials
+  
+
+    
+  </span>
+  
+  
+
+            </a>
+            
+              
+              <label class="md-nav__link " for="__nav_3" id="__nav_3_label" tabindex="0">
+                <span class="md-nav__icon md-icon"></span>
+              </label>
+            
+          </div>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Tutorials
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/env_construction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build Environments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/create_instances/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Create Instances
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/harnesses/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Validation &amp; Evaluation
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/issue_gen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Generate Issue Text
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/difficulty_rating/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Rate Difficulty
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/train_swe_agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Train SWE-agents
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dataset Production
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Dataset Production
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../DATASET_PRODUCTION_PIPELINE.zh-CN/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Complete Pipeline
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Historical Review
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Historical Review
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#agent-harness-bug" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一、为什么要生成 Agent Harness 的 Bug
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#swe-smith-harness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        二、先把 SWE-smith 改造成适合 Harness 的数据工厂
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="二、先把 SWE-smith 改造成适合 Harness 的数据工厂">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-profile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 增加仓库 Profile
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-llm-modify-harness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 让 LLM Modify 能定向选择 Harness 代码
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-async-def" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 支持 async def 实体
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 修复测试结果格式兼容
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bug" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        三、Bug 是怎么批量生成的
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="三、Bug 是怎么批量生成的">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 质量过滤
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bug-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        四、从有效 Bug 到可以交给 Agent 的题目
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="四、从有效 Bug 到可以交给 Agent 的题目">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-github-mirror-bug" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 为什么需要 GitHub mirror 和 Bug 分支
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teacher" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        五、Teacher 模型怎么选
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="五、Teacher 模型怎么选">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-deepseek-pro-pilot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 DeepSeek Pro Pilot
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-deepseek-flash" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 DeepSeek Flash 对照
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-gpt-56-luna" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 中转站的 gpt-5.6-luna
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reasoning_effortmax" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        六、reasoning_effort=max 的兼容问题是怎么查清楚的
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        七、规模化轨迹 Pipeline
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        八、规模化运行中遇到的几个真实问题
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="八、规模化运行中遇到的几个真实问题">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-github-api-504-0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 GitHub API 504，三个仓库 0 产出
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-sft-messages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 SFT 中出现 messages: [{}]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-jsonl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3 空 JSONL 和空目录
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#84" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4 统计脚本自己也出过错
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        九、最终结果
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        十、还有哪些数据没有跑完
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="十、还有哪些数据没有跑完">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#101-trae-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1 Trae Agent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#102-agentscope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2 AgentScope
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        十一、这次数据生产最值得记住的几件事
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        十二、结尾
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../REPOSITORY_AUDIT_2026-08-19.zh-CN/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Repository Audit
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../SFT_TRAINING_TRANSFER/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    SFT Training Transfer
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5">
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Miscellaneous
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Miscellaneous
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/env_construction_py/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Build Python Environments
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#agent-harness-bug" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        一、为什么要生成 Agent Harness 的 Bug
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#swe-smith-harness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        二、先把 SWE-smith 改造成适合 Harness 的数据工厂
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="二、先把 SWE-smith 改造成适合 Harness 的数据工厂">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-profile" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 增加仓库 Profile
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22-llm-modify-harness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.2 让 LLM Modify 能定向选择 Harness 代码
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#23-async-def" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.3 支持 async def 实体
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#24" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.4 修复测试结果格式兼容
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bug" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        三、Bug 是怎么批量生成的
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="三、Bug 是怎么批量生成的">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 质量过滤
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#bug-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        四、从有效 Bug 到可以交给 Agent 的题目
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="四、从有效 Bug 到可以交给 Agent 的题目">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41-github-mirror-bug" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.1 为什么需要 GitHub mirror 和 Bug 分支
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#teacher" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        五、Teacher 模型怎么选
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="五、Teacher 模型怎么选">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-deepseek-pro-pilot" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 DeepSeek Pro Pilot
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52-deepseek-flash" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 DeepSeek Flash 对照
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-gpt-56-luna" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 中转站的 gpt-5.6-luna
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#reasoning_effortmax" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        六、reasoning_effort=max 的兼容问题是怎么查清楚的
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#pipeline" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        七、规模化轨迹 Pipeline
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        八、规模化运行中遇到的几个真实问题
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="八、规模化运行中遇到的几个真实问题">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#81-github-api-504-0" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.1 GitHub API 504，三个仓库 0 产出
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#82-sft-messages" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.2 SFT 中出现 messages: [{}]
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#83-jsonl" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.3 空 JSONL 和空目录
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#84" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8.4 统计脚本自己也出过错
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        九、最终结果
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        十、还有哪些数据没有跑完
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="十、还有哪些数据没有跑完">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#101-trae-agent" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.1 Trae Agent
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#102-agentscope" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        10.2 AgentScope
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        十一、这次数据生产最值得记住的几件事
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        十二、结尾
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+
+                  
+
+
+  
+    <a href="https://github.com/SWE-bench/SWE-smith/edit/main/docs/SWE_SMITH_DATA_GENERATION_REVIEW.md" title="Edit this page" class="md-content__button md-icon" rel="edit">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M10 20H6V4h7v5h5v3.1l2-2V8l-6-6H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h4zm10.2-7c.1 0 .3.1.4.2l1.3 1.3c.2.2.2.6 0 .8l-1 1-2.1-2.1 1-1c.1-.1.2-.2.4-.2m0 3.9L14.1 23H12v-2.1l6.1-6.1z"></path></svg>
+    </a>
+  
+  
+
+
+<h1 id="swe-smith-agent-harness-bug-1113">用 SWE-smith 生成 Agent Harness 修复数据：从合成 Bug 到 1113 条轨迹</h1>
+<p>项目目录：<code>/root/SWE-smith</code></p>
+<p>这篇文章复盘的是一次完整的数据生产过程。</p>
+<p>一开始只是想用 SWE-smith 给几个 Agent 框架制造一些 Bug，后面逐渐扩展成了一条完整的 Pipeline：选仓库、构建镜像、生成 Bug、运行测试、筛选有效实例、生成 Issue、让 Teacher Agent 修复、自动评测，最后转成可以训练的 SFT messages。</p>
+<p>最后实际跑完了 13 个仓库、1007 个 Bug 修复任务，导出了 1113 条轨迹，其中 940 条通过测试，可以作为干净的 SFT 数据。</p>
+<p>本文主要依据下面两类记录整理：</p>
+<ul>
+<li><code>/root/.claude/history.jsonl</code> 以及它指向的完整 Claude 会话转录；</li>
+<li>当前机器上实际存在的脚本、配置、评测报告、progress 和 <code>trajectories_sft</code> 文件。</li>
+</ul>
+<p>有一些数字在运行过程中不断变化，所以文中会区分“当时的中间结果”和“最后落盘的结果”。</p>
+<hr>
+<h2 id="agent-harness-bug">一、为什么要生成 Agent Harness 的 Bug</h2>
+<p>普通的代码修复数据，大多来自 Web 框架、数据库、工具库或者业务项目。</p>
+<p>这次想做的稍微不一样：把 Agent Harness 自己当成待修复的软件。</p>
+<p>所谓 Harness，可以简单理解为包在模型外面的那层运行时。它负责整理 history、拼 prompt、注册工具、解析模型输出、执行 action、处理 observation、控制重试和终止。</p>
+<p>模型本身没有变化，但 Harness 只要在其中一个环节出错，Agent 的行为就可能完全不同。</p>
+<p>比如：</p>
+<ul>
+<li>初始化时漏掉了一个工具说明；</li>
+<li>调模型之前用了旧状态拼 prompt；</li>
+<li>执行命令之前没有拦截非法 action；</li>
+<li>工具执行后丢掉 observation；</li>
+<li>一个可恢复错误被错误地当成任务终止。</li>
+</ul>
+<p>所以这类数据不是简单地“随机删一行代码”，而是希望制造和 Agent 生命周期有关、能被测试复现、又能由编码 Agent 修复的问题。</p>
+<p>我参考 Harness-R1 的思路，把 Bug 分成四种 Hook 类型：</p>
+<table>
+<thead>
+<tr>
+<th>Hook</th>
+<th>所在阶段</th>
+<th>典型问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>on_init</code></td>
+<td>Agent 初始化、工具安装、状态重置</td>
+<td>工具漏注册、初始化顺序错误、旧状态未清理</td>
+</tr>
+<tr>
+<td><code>make_pre_hint</code></td>
+<td>调模型前组装 history 和 prompt</td>
+<td>丢约束、重复提示、读取过时状态</td>
+</tr>
+<tr>
+<td><code>on_before_action</code></td>
+<td>模型输出后、执行工具前</td>
+<td>非法命令未拦截、action 改写错误、绕过 blocklist</td>
+</tr>
+<tr>
+<td><code>on_post_step</code></td>
+<td>工具执行后的 observation、恢复和重试</td>
+<td>observation 丢失、重试计数错误、错误终止</td>
+</tr>
+</tbody>
+</table>
+<p>这里需要说明一下：本项目实现的是“分类映射”。</p>
+<p>也就是说，仍然使用 SWE-smith 的 LLM Modify 去修改真实仓库中的函数，只是在提示词、候选文件和 metadata 中指定它应该生成哪一类 Hook Bug。</p>
+<p>并没有真的给每个仓库实现一套统一的 <code>on_init()</code>、<code>on_post_step()</code> 接口。</p>
+<p>这样做的优点是对不同 Agent 框架侵入较小，也更容易扩展仓库；缺点是最终得到的是 Harness 代码修复任务，还不是 Harness-R1 论文定义的“失败轨迹 → 修改 Harness → 重跑验证”的完整闭环。</p>
+<hr>
+<h2 id="swe-smith-harness">二、先把 SWE-smith 改造成适合 Harness 的数据工厂</h2>
+<p>完整的数据流可以概括成下面这样：</p>
+<div class="highlight"><pre><span></span><code>仓库 Profile
+  ↓
+固定 commit + GitHub mirror + Docker 镜像
+  ↓
+在指定文件和函数中生成 Hook Bug
+  ↓
+clean / buggy 两份代码分别运行 pytest
+  ↓
+筛选 FAIL_TO_PASS 实例
+  ↓
+推送 Bug 分支并生成 problem_statement
+  ↓
+Teacher Agent 两次 rollout
+  ↓
+自动评测 patch
+  ↓
+轨迹转成 SFT messages
+</code></pre></div>
+<p>为了跑通这条链路，对 SWE-smith 做了几类改动。</p>
+<h3 id="21-profile">2.1 增加仓库 Profile</h3>
+<p>在 <code>swesmith/profiles/python.py</code> 中增加了一批 Agent 框架的 <code>RepoProfile</code>。</p>
+<p>每个 Profile 固定了：</p>
+<ul>
+<li>上游仓库和 commit；</li>
+<li>本地目录和公开 mirror；</li>
+<li>Docker 镜像；</li>
+<li>安装命令；</li>
+<li>测试命令；</li>
+<li>pytest 输出解析方式。</li>
+</ul>
+<p>固定 commit 很重要。Bug patch、基础镜像、Bug 分支和最终 task instance 必须指向同一份代码，否则评测时很容易出现 patch 能应用但测试环境不一致的问题。</p>
+<h3 id="22-llm-modify-harness">2.2 让 LLM Modify 能定向选择 Harness 代码</h3>
+<p>在 <code>swesmith/bug_gen/llm/modify.py</code> 中增加了按文件路径和实体名筛选候选的能力，同时给生成结果记录 Hook 分类 metadata。</p>
+<p>这一步解决的是“在哪里制造 Bug”。</p>
+<p>如果直接让模型在整个仓库里随机挑函数，大量样本会落在 CLI 输出、辅助函数或者测试覆盖不到的路径上。Patch 看起来像 Bug，但测试根本不会失败，最后不能成为有效训练实例。</p>
+<p>同时还加了并发落盘锁。因为后面会同时启动多个生成进程，如果多个 worker 一起写同一个结果文件，JSONL 很容易出现交叉写入或记录丢失。</p>
+<h3 id="23-async-def">2.3 支持 <code>async def</code> 实体</h3>
+<p>Agent 框架里异步函数很多，但原来的 Python adapter 对 <code>async def</code> 的实体提取不完整。</p>
+<p>因此修改了 <code>swesmith/bug_gen/adapters/python.py</code>，并补充了对应测试 <code>tests/bug_gen/adapters/test_python_async.py</code>。</p>
+<p>如果不补这一层，很多真正关键的模型调用、工具调用和生命周期函数根本不会进入候选池。</p>
+<h3 id="24">2.4 修复测试结果格式兼容</h3>
+<p><code>swesmith/harness/gather.py</code> 增加了对旧版 <code>FAIL_TO_PASS</code> / <code>PASS_TO_FAIL</code> 格式的兼容。</p>
+<p>同时修改了相关测试，避免 gather 阶段因为历史数据格式差异把有效 Bug 丢掉。</p>
+<p>这条流水线的判断标准不是“模型说它生成了一个 Bug”，而是：</p>
+<div class="highlight"><pre><span></span><code>clean commit 上测试通过
+buggy patch 上同一批测试失败
+</code></pre></div>
+<p>其中由通过变失败的测试就是 <code>FAIL_TO_PASS</code>。后续 Teacher Agent 修好之后，这些测试应该重新通过。</p>
+<hr>
+<h2 id="bug">三、Bug 是怎么批量生成的</h2>
+<p>仓库里为不同框架和四类 Hook 准备了独立配置，例如：</p>
+<div class="highlight"><pre><span></span><code>configs/bug_gen/lm_hook_ag2_on_init.yml
+configs/bug_gen/lm_hook_ag2_make_pre_hint.yml
+configs/bug_gen/lm_hook_ag2_on_before_action.yml
+configs/bug_gen/lm_hook_ag2_on_post_step.yml
+</code></pre></div>
+<p>其他仓库也是同样的组织方式。</p>
+<p>Bug 生成模型使用的是 <code>deepseek-v4-flash</code>。这个阶段的目标不是直接修题，而是大量提出代码变异，所以更看重吞吐和成本。</p>
+<p>仓库里先后写了多套扩容与续跑脚本：</p>
+<ul>
+<li><code>scripts/legacy/harness_scaling/scale_harness_500.sh</code></li>
+<li><code>scripts/legacy/harness_scaling/scale_latest_harness_500.sh</code></li>
+<li><code>scripts/legacy/harness_scaling/continue_hook_scale_to_500.sh</code></li>
+<li><code>scripts/legacy/harness_scaling/resume_new_harness_to_500.sh</code></li>
+<li><code>scripts/legacy/harness_scaling/resume_trae_agentscope_to_500.sh</code></li>
+<li>各仓库单独的 scale 脚本</li>
+</ul>
+<p>目标规模是每个仓库大约生成 500 次，再做去重、质量过滤和测试验证。</p>
+<p>中间大约得到 3600 个去重后的 Bug patch，经过测试验证后，官方解析得到 1007 个有效 Bug。</p>
+<p>有效率大约是 29%。</p>
+<p>这个数字一开始看起来不高，但后来发现，真正决定有效率的不是模型会不会改代码，而是候选函数有没有被基准测试覆盖。</p>
+<p>比如 OpenHands 的有效率可以达到 46.7%，Qwen-Agent 只有 12.5%。Qwen 当时只有 7 个主要候选函数，而且离线测试覆盖比较窄。模型可以不停生成“看上去合理”的错误，但测试不经过这些路径，它们就不能变成可验证任务。</p>
+<p>所以这次最重要的经验之一是：</p>
+<blockquote>
+<p>Bug 生成数量不是核心指标，测试覆盖到的有效 Bug 数量才是。</p>
+</blockquote>
+<h3 id="31">3.1 质量过滤</h3>
+<p>生成后还做了几类过滤：</p>
+<ul>
+<li>去掉改动范围过大的 patch；</li>
+<li>去掉和目标 Hook 无关的噪声修改；</li>
+<li>去掉只有抽象 stub、没有真实行为变化的修改；</li>
+<li>去掉 clean 和 buggy 测试结果没有差异的样本；</li>
+<li>保留至少存在一个 <code>FAIL_TO_PASS</code> 的实例。</li>
+</ul>
+<p>后面 gather 会把有效 patch 推到 mirror 的独立 Bug 分支，并整理成 SWE-bench 风格的 task instance。</p>
+<hr>
+<h2 id="bug-agent">四、从有效 Bug 到可以交给 Agent 的题目</h2>
+<p>有了 patch 和失败测试还不够。</p>
+<p>编码 Agent 需要一个 <code>problem_statement</code>，也就是类似 GitHub Issue 的自然语言问题描述。这个描述应该告诉 Agent 发生了什么，但不能直接泄露 gold patch。</p>
+<p>为此新增了：</p>
+<ul>
+<li><code>scripts/traj_pipeline/build_task_insts.py</code></li>
+<li><code>scripts/traj_pipeline/gen_issues.py</code></li>
+<li><code>scripts/traj_pipeline/gather_all.sh</code></li>
+</ul>
+<p><code>build_task_insts.py</code> 从有效 Bug 数据中构建基础实例；<code>gen_issues.py</code> 根据 patch 和 <code>bug_explanation</code> 调模型生成 Issue，并支持断点续跑；<code>gather_all.sh</code> 负责按仓库 gather 和推送 Bug 分支。</p>
+<p>最终的基础任务文件是：</p>
+<div class="highlight"><pre><span></span><code>logs/task_insts/scale_all.json
+logs/task_insts/scale_all_issues.jsonl
+</code></pre></div>
+<p><code>scale_all.json</code> 当前约 51 MB，包含 1007 个任务。</p>
+<p>Issue 生成实测速度大约是每分钟 46 条。生成时重点检查了两件事：</p>
+<ol>
+<li>是否只描述症状和预期行为；</li>
+<li>是否泄露具体代码修改、目标函数实现或 gold patch。</li>
+</ol>
+<h3 id="41-github-mirror-bug">4.1 为什么需要 GitHub mirror 和 Bug 分支</h3>
+<p>SWE-agent 启动实例时，需要获得一个可 checkout 的仓库状态。</p>
+<p>当时检查发现，除了 SWE-agent 自己的 mirror，其他大部分仓库还没有对应的 Bug 分支。所以不能直接把 1007 道题扔给 Agent，必须先执行 gather，把每个 patch 推成独立分支。</p>
+<p>这也是为什么完整 Pipeline 里 gather 不是一个可选步骤。</p>
+<hr>
+<h2 id="teacher">五、Teacher 模型怎么选</h2>
+<p>Bug 生成可以用便宜的 Flash，但修复轨迹要求模型能稳定调用工具、读代码、运行测试并提交 patch。</p>
+<p>最开始做了三个对照。</p>
+<h3 id="51-deepseek-pro-pilot">5.1 DeepSeek Pro Pilot</h3>
+<p>同一个 Hook Bug 上，<code>deepseek-v4-pro</code> 成功修复：</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>resolved</td>
+<td style="text-align: right;">1/1</td>
+</tr>
+<tr>
+<td>Agent steps</td>
+<td style="text-align: right;">63</td>
+</tr>
+<tr>
+<td>轨迹消息</td>
+<td style="text-align: right;">102</td>
+</tr>
+<tr>
+<td>成本</td>
+<td style="text-align: right;">约 0.063 美元</td>
+</tr>
+</tbody>
+</table>
+<p>这证明了从 task instance 到轨迹再到评测和 SFT 的闭环是可行的。</p>
+<h3 id="52-deepseek-flash">5.2 DeepSeek Flash 对照</h3>
+<p>Flash 在修复阶段是 0/1。</p>
+<p>主要问题不是不会写代码，而是工具调用格式反复错误，最后提交了空 patch。</p>
+<p>所以得到一个很明确的结论：</p>
+<blockquote>
+<p>适合批量生成代码变异的便宜模型，不一定适合当 Agent 轨迹 Teacher。</p>
+</blockquote>
+<h3 id="53-gpt-56-luna">5.3 中转站的 <code>gpt-5.6-luna</code></h3>
+<p>之后把 <code>/root/codex</code> 的中转站配置接进 SWE-agent，新增：</p>
+<div class="highlight"><pre><span></span><code>configs/agents/swesmith_gen_relay_luna.yaml
+</code></pre></div>
+<p>首条 Pilot 成功，修复结果和 gold patch 逐行一致，评测为 resolved 1/1，共 48 步。</p>
+<p>同一任务的实际费用大约是 DeepSeek Pro 的六分之一。因此后续规模化轨迹选择了 <code>gpt-5.6-luna</code>。</p>
+<hr>
+<h2 id="reasoning_effortmax">六、<code>reasoning_effort=max</code> 的兼容问题是怎么查清楚的</h2>
+<p>这个地方中间走了一次弯路。</p>
+<p>第一批 10 条任务一开始尝试配置 <code>reasoning_effort=max</code>，请求长时间没有返回。由于测试 timeout 只有 90 到 100 秒，当时误以为“max + tool calling 不兼容”。</p>
+<p>先退回不带 reasoning 的配置，10 条结果是：</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">不带 reasoning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>resolved</td>
+<td style="text-align: right;">5/10</td>
+</tr>
+<tr>
+<td>成功率</td>
+<td style="text-align: right;">50%</td>
+</tr>
+<tr>
+<td>总成本</td>
+<td style="text-align: right;">约 0.087 美元</td>
+</tr>
+<tr>
+<td>平均成本</td>
+<td style="text-align: right;">约 0.0087 美元/条</td>
+</tr>
+</tbody>
+</table>
+<p>但用户指出，Codex 第一次明明可以在 high reasoning 下使用工具，所以又继续往下排查。</p>
+<p>排查顺序是：</p>
+<ol>
+<li>直接调用 Responses API，验证 <code>high/max + tools</code>；</li>
+<li>直接调用 Chat Completions，验证同样参数；</li>
+<li>使用 LiteLLM 单独复现；</li>
+<li>打开 LiteLLM debug，检查实际请求地址和参数；</li>
+<li>用原先“卡死”的完整参数重新测试，并把 timeout 放宽。</li>
+</ol>
+<p>最后发现：</p>
+<ul>
+<li>中转站的 Responses API 支持 <code>high/max + tools</code>；</li>
+<li>Chat Completions 也支持；</li>
+<li>LiteLLM 看到 <code>reasoning_effort</code> 后，会把调用转换到 <code>/v1/responses</code>；</li>
+<li><code>max</code> 并没有卡死，只是单步耗时波动很大，常见 30 到 130 秒；</li>
+<li>原来的 timeout 太短，把慢请求误判成了兼容错误。</li>
+</ul>
+<p>使用完全相同的 10 条任务重新跑 max，结果是：</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">不带 reasoning</th>
+<th style="text-align: right;"><code>reasoning_effort=max</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>resolved</td>
+<td style="text-align: right;">5/10</td>
+<td style="text-align: right;">6/10</td>
+</tr>
+<tr>
+<td>成功率</td>
+<td style="text-align: right;">50%</td>
+<td style="text-align: right;">60%</td>
+</tr>
+<tr>
+<td>总成本</td>
+<td style="text-align: right;">约 $0.087</td>
+<td style="text-align: right;">约 $0.044</td>
+</tr>
+<tr>
+<td>平均成本</td>
+<td style="text-align: right;">约 $0.0087</td>
+<td style="text-align: right;">约 $0.0044</td>
+</tr>
+<tr>
+<td>平均步数</td>
+<td style="text-align: right;">19.4</td>
+<td style="text-align: right;">18.0</td>
+</tr>
+<tr>
+<td>API 调用数</td>
+<td style="text-align: right;">189</td>
+<td style="text-align: right;">171</td>
+</tr>
+</tbody>
+</table>
+<p>max 虽然单步更慢，但总步数和新输入 token 更少，同时缓存命中更多，所以实际费用反而更低。</p>
+<p>最后确定的关键配置是：</p>
+<div class="highlight"><pre><span></span><code><span class="nt">temperature</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">1.0</span>
+<span class="nt">top_p</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">null</span>
+<span class="nt">completion_kwargs</span><span class="p">:</span>
+<span class="w">  </span><span class="nt">reasoning_effort</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">max</span>
+</code></pre></div>
+<p>这次排查带来的经验也很直接：</p>
+<blockquote>
+<p>Agent 请求没有返回，不要马上判断模型不支持工具。先分清协议转换、服务端执行时间和客户端 timeout。</p>
+</blockquote>
+<hr>
+<h2 id="pipeline">七、规模化轨迹 Pipeline</h2>
+<p>验证完模型后，新增了主控脚本：</p>
+<div class="highlight"><pre><span></span><code>scripts/traj_pipeline/run_traj_pipeline.py
+</code></pre></div>
+<p>以及 systemd 服务定义：</p>
+<div class="highlight"><pre><span></span><code>scripts/legacy/traj_pipeline/traj-scale.service
+</code></pre></div>
+<p>每个仓库的处理过程是：</p>
+<div class="highlight"><pre><span></span><code>读取带 problem_statement 的实例
+  ↓
+roll1：全部任务运行一次 SWE-agent
+  ↓
+评测 roll1 patch
+  ↓
+筛出 unresolved 实例
+  ↓
+roll2：只重跑失败实例
+  ↓
+再次评测
+  ↓
+roll1 / roll2 分别转换成 SFT JSONL
+  ↓
+写入 progress.json
+</code></pre></div>
+<p>Pipeline 支持：</p>
+<ul>
+<li>按仓库并行；</li>
+<li>每仓库内部多 worker；</li>
+<li>roll2 只处理第一次失败的任务；</li>
+<li><code>progress.json</code> 断点续跑；</li>
+<li>单仓库 <code>REPO_ONLY</code> 重跑；</li>
+<li>轨迹、预测、评测报告和 SFT 分目录保存。</li>
+</ul>
+<p>核心目录如下：</p>
+<div class="highlight"><pre><span></span><code>workspace/vendor/SWE-agent-upstream/trajectories/ 原始 Agent 轨迹和 pred
+logs/traj_pipeline/                      实例切片、预测、运行日志、进度
+logs/run_evaluation/                     每批评测结果
+workspace/trajectories_sft/              转换后的训练 JSONL
+</code></pre></div>
+<hr>
+<h2 id="_1">八、规模化运行中遇到的几个真实问题</h2>
+<h3 id="81-github-api-504-0">8.1 GitHub API 504，三个仓库 0 产出</h3>
+<p>ag2、crewAI 和 google_adk 一开始在 progress 中被标记为完成，但实际上没有生成轨迹。</p>
+<p>继续检查日志后发现，SWE-agent 启动时会调用 GitHub API 判断仓库是否私有。匿名请求返回 504，但带 token 请求返回 200。</p>
+<p>根因是：</p>
+<div class="highlight"><pre><span></span><code>评测阶段传了 GITHUB_TOKEN
+轨迹生成 run_roll 阶段没有传 GITHUB_TOKEN
+</code></pre></div>
+<p>因此做了双重修复：</p>
+<ol>
+<li><code>run_traj_pipeline.py</code> 的 <code>run_roll()</code> 从 <code>github_token.env</code> 读取 token 并注入环境；</li>
+<li><code>workspace/vendor/SWE-agent-upstream/sweagent/utils/github.py</code> 给仓库可见性请求增加 10 秒 timeout 和容错，API 不可用时按公开仓库继续。</li>
+</ol>
+<p>然后清除这三个仓库错误的 done 标记并重跑。</p>
+<p>修复后 504 消失，三者都正常产出。最后 ag2 得到 70 条 resolved，crewAI 54 条，google_adk 52 条。</p>
+<h3 id="82-sft-messages">8.2 SFT 中出现 <code>messages: [{}]</code></h3>
+<p>运行中途检查导出数据时，发现部分样本的 <code>messages</code> 是 <code>[{}]</code>。</p>
+<p>这不是模型真的生成了一条空消息，而是轨迹转换工具对当前 SWE-agent <code>.traj</code> 的消息对象序列化不兼容。</p>
+<p>因此修改了：</p>
+<div class="highlight"><pre><span></span><code>swesmith/train/traj_mgr/utils.py
+</code></pre></div>
+<p>让转换逻辑正确提取消息内容，再重新 collect。</p>
+<p>修复后对当前全部 SFT 文件做校验：</p>
+<div class="highlight"><pre><span></span><code><span class="p">{</span>
+<span class="w">  </span><span class="nt">"total"</span><span class="p">:</span><span class="w"> </span><span class="mi">1113</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"resolved"</span><span class="p">:</span><span class="w"> </span><span class="mi">940</span><span class="p">,</span>
+<span class="w">  </span><span class="nt">"empty_messages"</span><span class="p">:</span><span class="w"> </span><span class="mi">0</span>
+<span class="p">}</span>
+</code></pre></div>
+<p>也就是说，最终落盘数据中已经没有 <code>{}</code> 消息。</p>
+<h3 id="83-jsonl">8.3 空 JSONL 和空目录</h3>
+<p>504 崩溃时，部分仓库还没真正进入 rollout，后面的 collect 已经创建了目录或空 JSONL。</p>
+<p>当时一共清理了 7 个空 JSONL。</p>
+<p>有一种空 roll2 是正常的：如果某仓库 roll1 已经全部 resolved，就没有任务需要进入 roll2。比如 Qwen 当时 6 个实际产出全部在 roll1 解决，因此 roll2 没有数据。</p>
+<p>所以判断空目录不能只看大小，还要结合：</p>
+<ul>
+<li>roll1 是否完成；</li>
+<li>是否存在 unresolved id；</li>
+<li>roll2 是否应该被执行；</li>
+<li>progress 中记录的 pred 数量。</li>
+</ul>
+<h3 id="84">8.4 统计脚本自己也出过错</h3>
+<p>过程中有两个统计问题：</p>
+<ul>
+<li>glob 匹配到了只有目录、没有 JSONL 的路径；</li>
+<li>统计代码假设目录名一定包含 <code>__roll</code>，但 <code>deepseek-v4-pro-pilot</code> 不符合这个命名。</li>
+</ul>
+<p>数据本身没有损坏，但统计脚本报错会让人误判运行状态。</p>
+<p>后续统计改为直接遍历实际 JSONL，并单独兼容 pilot 目录。</p>
+<hr>
+<h2 id="_2">九、最终结果</h2>
+<p>13 个仓库全部完成后，<code>traj-scale.service</code> 自动退出。此时 inactive 是正常完成，不是服务故障。</p>
+<p>最终各仓库结果如下：</p>
+<table>
+<thead>
+<tr>
+<th>仓库</th>
+<th style="text-align: right;">resolved / total</th>
+<th style="text-align: right;">成功率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>microsoft agent-framework</td>
+<td style="text-align: right;">121 / 129</td>
+<td style="text-align: right;">93.8%</td>
+</tr>
+<tr>
+<td>huggingface smolagents</td>
+<td style="text-align: right;">112 / 120</td>
+<td style="text-align: right;">93.3%</td>
+</tr>
+<tr>
+<td>OpenHands software-agent-sdk</td>
+<td style="text-align: right;">108 / 115</td>
+<td style="text-align: right;">93.9%</td>
+</tr>
+<tr>
+<td>mini-swe-agent</td>
+<td style="text-align: right;">92 / 100</td>
+<td style="text-align: right;">92.0%</td>
+</tr>
+<tr>
+<td>pydantic-ai</td>
+<td style="text-align: right;">86 / 90</td>
+<td style="text-align: right;">95.6%</td>
+</tr>
+<tr>
+<td>ag2</td>
+<td style="text-align: right;">70 / 75</td>
+<td style="text-align: right;">93.3%</td>
+</tr>
+<tr>
+<td>openai-agents-python</td>
+<td style="text-align: right;">64 / 68</td>
+<td style="text-align: right;">94.1%</td>
+</tr>
+<tr>
+<td>Aider</td>
+<td style="text-align: right;">62 / 68</td>
+<td style="text-align: right;">91.2%</td>
+</tr>
+<tr>
+<td>langgraph</td>
+<td style="text-align: right;">62 / 66</td>
+<td style="text-align: right;">93.9%</td>
+</tr>
+<tr>
+<td>crewAI</td>
+<td style="text-align: right;">54 / 55</td>
+<td style="text-align: right;">98.2%</td>
+</tr>
+<tr>
+<td>google-adk</td>
+<td style="text-align: right;">52 / 56</td>
+<td style="text-align: right;">92.9%</td>
+</tr>
+<tr>
+<td>SWE-agent</td>
+<td style="text-align: right;">50 / 52</td>
+<td style="text-align: right;">96.2%</td>
+</tr>
+<tr>
+<td>Qwen-Agent</td>
+<td style="text-align: right;">6 / 13</td>
+<td style="text-align: right;">46.2%</td>
+</tr>
+<tr>
+<td><strong>总计（唯一任务）</strong></td>
+<td style="text-align: right;"><strong>939 / 1007</strong></td>
+<td style="text-align: right;"><strong>93.2%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>轨迹层面的最终统计是：</p>
+<table>
+<thead>
+<tr>
+<th>指标</th>
+<th style="text-align: right;">数量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bug 修复任务</td>
+<td style="text-align: right;">1007</td>
+</tr>
+<tr>
+<td>导出轨迹</td>
+<td style="text-align: right;">1113</td>
+</tr>
+<tr>
+<td>resolved 轨迹</td>
+<td style="text-align: right;">940</td>
+</tr>
+<tr>
+<td>unresolved 轨迹</td>
+<td style="text-align: right;">173</td>
+</tr>
+<tr>
+<td>有轨迹的唯一任务</td>
+<td style="text-align: right;">1000</td>
+</tr>
+<tr>
+<td>resolved 的唯一任务</td>
+<td style="text-align: right;">939</td>
+</tr>
+<tr>
+<td>含空 messages 的轨迹</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>为什么任务是 1007 条，但轨迹是 1113 条？</p>
+<p>因为第一次没有解决的任务会进入 roll2。一道题可能同时保留第一次失败轨迹和第二次成功或失败轨迹，所以轨迹数会大于任务数。</p>
+<p>此外，最早的 DeepSeek Pro pilot 与正式 roll1 使用了同一个实例，两条轨迹都 resolved。因此“940 条 resolved 轨迹”对应 939 个唯一 resolved 任务。另有 7 个 Qwen 历史实例缺少 <code>PASS_TO_PASS</code>，没有产生轨迹；新流水线会在 Task 汇总阶段排除这类实例。</p>
+<p>训练时如果只要干净的成功示范，应过滤：</p>
+<div class="highlight"><pre><span></span><code><span class="n">sample</span><span class="p">[</span><span class="s2">"resolved"</span><span class="p">]</span> <span class="ow">is</span> <span class="kc">True</span>
+</code></pre></div>
+<p>如果后续要研究失败轨迹、错误分析或 preference data，那 173 条 unresolved 也可以保留，不需要删除。</p>
+<hr>
+<h2 id="_3">十、还有哪些数据没有跑完</h2>
+<p>会话最后确认还有两个仓库可以继续处理。</p>
+<h3 id="101-trae-agent">10.1 Trae Agent</h3>
+<p>Trae 有 17 条真实有效 Bug，但官方解析记成了 0。</p>
+<p>原因是 Trae 的 <code>pyproject.toml</code> 默认带 <code>-q</code>，抵消了外部传入的 verbose 输出。pytest 只打印点号，SWE-smith 解析器没有得到逐测试的 PASSED / FAILED 行。</p>
+<p>现有 258 份 test output 中可以恢复出 17 条失败：</p>
+<ul>
+<li><code>on_before_action</code>：12 条；</li>
+<li><code>on_init</code>：4 条；</li>
+<li><code>on_post_step</code>：1 条。</li>
+</ul>
+<p>这个仓库不需要重新调用 LLM 生成 Bug。只需要修 Profile 或解析器、恢复实例、gather 推分支，再跑轨迹。</p>
+<h3 id="102-agentscope">10.2 AgentScope</h3>
+<p>AgentScope 原计划生成 500 次，只完成了 108 次，得到 78 个 patch，但还没有进入完整验证。</p>
+<p>它需要：</p>
+<div class="highlight"><pre><span></span><code>继续生成剩余约 392 次
+  ↓
+全量 clean / buggy pytest 验证
+  ↓
+筛有效 Bug
+  ↓
+gather + issue + rollout + eval + SFT
+</code></pre></div>
+<p>工作量明显比 Trae 大，而且由于测试覆盖情况未知，最终收益也不确定。</p>
+<p>所以合理顺序是先恢复 Trae，再决定是否继续 AgentScope。</p>
+<hr>
+<h2 id="_4">十一、这次数据生产最值得记住的几件事</h2>
+<p>第一，<strong>测试覆盖比生成次数更重要</strong>。</p>
+<p>模型可以生成很多看似合理的 patch，但只有能稳定改变测试结果的 Bug 才能进入训练集。扩数据前应该先看候选函数和测试覆盖，而不是直接把 500 次提高到 1000 次。</p>
+<p>第二，<strong>Bug 模型和 Teacher 模型是两种工作</strong>。</p>
+<p>Flash 很适合低成本提出变异，但工具调用不稳定，不适合直接生成高质量修复轨迹。Teacher 需要在真实环境里完成搜索、编辑、测试和提交。</p>
+<p>第三，<strong>两次 rollout 的收益很高</strong>。</p>
+<p>Pilot 时 max 只有 6/10，看起来成功率大约 60%。规模化后，两次 rollout 加上独立 pilot 共得到 940 条成功轨迹；按唯一任务计算，解决了 939/1007，约为 93.2%。</p>
+<p>第四，<strong>流水线错误很容易伪装成模型问题</strong>。</p>
+<p>max 的“卡死”实际是 timeout；三个仓库 0 产出实际是 token 没传；<code>messages: [{}]</code> 实际是序列化兼容；空目录也不一定代表失败。</p>
+<p>如果没有把每一步的输入、输出、日志和 progress 分开保存，这些问题最后都会被笼统地归结为“模型不稳定”。</p>
+<p>第五，<strong>最终数据必须重新做一次独立校验</strong>。</p>
+<p>不能只相信运行时打印的累计数字。至少应该重新检查：</p>
+<ul>
+<li>task instance 数量；</li>
+<li>每仓库 resolved id 是否去重；</li>
+<li>JSONL 总行数；</li>
+<li><code>resolved</code> 分布；</li>
+<li><code>messages</code> 是否为非空数组；</li>
+<li>是否存在 <code>{}</code> 消息；</li>
+<li>trajectory、pred 和 eval report 能否互相对应。</li>
+</ul>
+<p>这次最终复核结果是 1113 条轨迹、940 条 resolved 轨迹、939 个唯一 resolved 任务、0 条空 messages，与 progress 中的 13 仓库结果一致。</p>
+<hr>
+<h2 id="_5">十二、结尾</h2>
+<p>回头看，这次真正完成的不是“让模型写了 940 个答案”，而是搭了一条可以重复运行的数据生产线。</p>
+<p>它把一个模糊目标拆成了几个可以独立验证的环节：</p>
+<div class="highlight"><pre><span></span><code>Bug 是否真实存在？
+测试是否能稳定复现？
+Issue 是否泄露答案？
+Agent 是否真的提交了 patch？
+patch 是否通过原测试？
+轨迹能否无损转成 messages？
+最终样本是否带有可靠的 resolved 标签？
+</code></pre></div>
+<p>只有这些问题都能回答，最后的 JSONL 才不只是“看起来像训练数据”，而是真正可以追溯、筛选和复现的数据。</p>
+<p>当前 940 条 resolved 轨迹已经可以用于第一轮 SFT。独立质量门禁已经集成到统一流水线；后续如果继续扩展，优先级应该是恢复 Trae 的 17 条有效 Bug，再考虑 AgentScope 或更多仓库。</p>
+
+
+
+
+
+
+
+
+
+  
+
+
+
+
+                
+
+
+<div class="floating-bubbles">
+  <div class="floating-bubbles-title">Our projects</div>
+  <a href="https://swebench.com" class="bubble" title="SWE-bench">
+    <img src="../assets/swebench_logo.png" alt="SWE-bench">
+    <span class="bubble-tooltip">SWE-bench</span>
+  </a>
+  <a href="https://swe-agent.com/" class="bubble" title="SWE-agent">
+    <img src="../assets/sweagent_logo.svg" alt="SWE-agent">
+    <span class="bubble-tooltip">SWE-agent</span>
+  </a>
+  <a href="https://mini-swe-agent.com/" class="bubble" title="Mini-SWE-Agent">
+    <img src="../assets/mini_logo.svg" alt="Mini-SWE-Agent">
+    <span class="bubble-tooltip">Mini-SWE-Agent</span>
+  </a>
+  <a href="https://swe-rex.com/" class="bubble" title="SWE-rex">
+    <img src="../assets/swerex_logo.svg" alt="SWE-rex">
+    <span class="bubble-tooltip">SWE-ReX</span>
+  </a>
+  <!-- <a href="https://swesmith.com" class="bubble" title="SWE-smith">
+    <img src="../assets/swesmith_logo.png" alt="SWE-smith">
+    <span class="bubble-tooltip">SWE-smith</span>
+  </a> -->
+  <a href="https://www.swebench.com/sb-cli/" class="bubble" title="sb-cli">
+    <img src="../assets/sbcli_logo.svg" alt="sb-cli">
+    <span class="bubble-tooltip">sb-cli</span>
+  </a>
+</div>
+<!-- Google tag (gtag.js) -->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-46KMJE3755"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-46KMJE3755');
+</script>
+
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Footer">
+        
+          
+          <a href="../DATASET_PRODUCTION_PIPELINE.zh-CN/" class="md-footer__link md-footer__link--prev" aria-label="Previous: Complete Pipeline">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Previous
+              </span>
+              <div class="md-ellipsis">
+                Complete Pipeline
+              </div>
+            </div>
+          </a>
+        
+        
+          
+          <a href="../REPOSITORY_AUDIT_2026-08-19.zh-CN/" class="md-footer__link md-footer__link--next" aria-label="Next: Repository Audit">
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Next
+              </span>
+              <div class="md-ellipsis">
+                Repository Audit
+              </div>
+            </div>
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"></path></svg>
+            </div>
+          </a>
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.tabs.sticky", "navigation.indexes", "content.action.edit", "navigation.footer", "content.code.copy", "content.footnote.tooltips", "header.autohide", "announce.dismiss", "content.code.annotate"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": {"provider": "mike"}}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html><!-- Floating Bubbles -->
