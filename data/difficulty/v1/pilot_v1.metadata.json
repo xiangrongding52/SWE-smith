@@ -1,0 +1,35 @@
+{
+  "schema_version": "swesmith-difficulty-pilot-v1",
+  "status": "annotation_pending",
+  "inputs": {
+    "current": {
+      "path": "/root/SWE-smith/logs/task_insts/current_valid_tasks.json",
+      "sha256": "0a1d924070ed8fe51cfeebe4c74b96403a70cc6b1850aa941311201d52da9fbc"
+    },
+    "historical": {
+      "path": "/root/SWE-smith/logs/task_insts/scale_all.json",
+      "sha256": "05513bcc7677161434b39a563a73258d1fb78f2d30cae42f81f8baf539262f40"
+    }
+  },
+  "counts": {
+    "current_selected": 32,
+    "discussion": 8,
+    "current_blind": 24,
+    "historical_degraded_blind": 8,
+    "per_annotator": 32
+  },
+  "files": {
+    "discussion": {
+      "path": "/root/SWE-smith/data/difficulty/v1/discussion_8.jsonl",
+      "sha256": "b560bb9e3cb0048a37b6d7ac8fb332276370eb91b96de70cfd4285b67ea57dc2"
+    },
+    "annotator_a": {
+      "path": "/root/SWE-smith/data/difficulty/v1/blind_annotator_a.jsonl",
+      "sha256": "af414981637c05351d988d56de5ddc09e6aa3419859f600390a4d7609964e1ed"
+    },
+    "annotator_b": {
+      "path": "/root/SWE-smith/data/difficulty/v1/blind_annotator_b.jsonl",
+      "sha256": "fadfdbab8bb618c008a6e3cab940d4b4e0028614b9fbd1f8905db5daebc9ae33"
+    }
+  }
+}
